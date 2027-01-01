@@ -41,7 +41,7 @@ sources:
     location: "certxiv:2612.00063v1, Theorem 1"
     relationship: adapts
     author_endorsement: not-contacted
-    note: "Theorem 1 gives the exponential rate of the permutations with distinct differences by the same variational problem, with the value -γ. The upper bound in path_rate would also follow from it, by closing the path with the label 0. The proof here does not use it. The limit for permutations is not a theorem of this library."
+    note: "Theorem 1 gives the exponential rate of the permutations with distinct differences by the same variational problem, with the value -γ. The upper bound in path_rate would also follow from it, by closing the path with the label 0. The Lean proof and sources/proof.md derive the rate without this theorem. The companion computation for the paper (https://mathdiscoveries.org/results/exponential-rate-antimagic-labelings-trees) uses Oakwood's enclosure of exp(-γ), which gives γ < 0.4224284, for the example with five edges that shows the need for an error term. The limit for permutations is not a theorem of this library."
   - title: "The exponential growth rate of OEIS A322859"
     authors:
       - "Jacob Oakwood"
@@ -193,7 +193,7 @@ sources:
       - "Tyler B. Hughes"
     id: "mathdisc:hartsfield-ringel-antimagic"
     type: paper
-    location: "https://mathdiscoveries.org/results/hartsfield-ringel-antimagic"
+    location: "Counts for small trees (4 ≤ n ≤ 10)"
     relationship: background
     author_endorsement: participated
     note: "An earlier result of ours. Its context is given in the companion paper of this package, https://mathdiscoveries.org/results/exponential-rate-antimagic-labelings-trees. Among the trees with n vertices, 4 ≤ n ≤ 10, only the path has the smallest number of antimagic labelings. The earlier paper asks whether this holds for every n. That question for a single tree is not answered here, and nothing from the earlier work is used."

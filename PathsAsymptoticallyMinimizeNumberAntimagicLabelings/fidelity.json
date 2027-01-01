@@ -1,14 +1,14 @@
 {
   "schema_version": 2,
-  "discipline": "pure-math",
   "sources_sha256": "1d3a4705589210ffc929b50672c35d116ec1671676a6cac99807881d502b780a",
   "verdict": "PASS",
   "blocking_reds": 0,
+  "discipline": "pure-math",
   "scope": {
     "axiom_reports": 903,
     "compared_theorems": 13,
     "supporting": 890,
-    "note": "PathsAsymptoticallyMinimizeNumberAntimagicLabelings/Verify.lean runs #print axioms on 903 declarations: the 13 library theorems that prove the statements compared in Challenge.lean and 890 other declarations. Verify.lean queries no other declaration, and a program wrote these counts from Lean's own list after the audit. Public helpers without a query of their own are not claimed to be queried. The axiom results are taken from the kernel receipt. Lean was not rebuilt for this comparison."
+    "note": "PathsAsymptoticallyMinimizeNumberAntimagicLabelings/Verify.lean runs #print axioms on 903 declarations: the 13 library theorems that prove the statements compared in Challenge.lean and 890 other declarations. Verify.lean queries no other declaration, and a program wrote these counts from Lean's own list after the audit."
   },
   "claims": [
     {
@@ -20,29 +20,29 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "inapplicable",
-      "justification": "The conjunction states the three bounds for the constants, a symmetric minimizer with the value of AntimagicTrees.gamma, both inequalities of (A), the two-sided bound of (B) with one constant before the error, the rate of the path, the lower bound for every tree, the equivalence for an arbitrary sequence of trees, the estimate of (C), and the failure of the degree bound. The refuted statement also asks for a positive count, but the lower bound in the same theorem gives positivity for large m, so it is the inequality that fails. The threshold M in (A) stands before the tree, the lists and Z, so it is uniform in them. Each lower bound also states that the count is positive, so the Lean convention log 0 = 0 hides nothing. The theorem does not itself state uniqueness of the minimizer, the direct comparison with the path, or the example without sparsity. The quoted claim does not list them, and AntimagicTrees.minimizer_exists_unique, AntimagicTrees.paths_minimize and AntimagicTrees.sparsity_needed state them. The hypotheses inside (A) can be met for every m from 2 on, by AntimagicTrees.Sanity.sparseData_example_all."
+      "justification": "The ten clauses of the Lean statement are the constants, the attained infimum, both inequalities of (A), the two-sided bound of (B), the rate of the path, the lower bound for every tree, the equality case for every sequence, the estimate of (C), the inequalities for gamma and 1/2 and log 2, and the failure of the uniform bound. They use the objects and ranges of the source. The threshold M stands before the tree, the lists and Z, so the errors are uniform, and C_0 stands before delta. Every lower bound also states that the count is positive, so log 0 = 0 in Lean gives nothing away. Lean drops the source condition that the sparsity bound is nonnegative, which only widens the statement. The last clause denies a bound that includes positivity of the count. The clause for every tree gives this positivity for large m, so the failure is that of the inequality."
     },
     {
       "id": "C2",
-      "informal_statement": "Then 0.4018<γ≤1/2 and κ<0.395.",
+      "informal_statement": "\"Then 0.4018<γ≤1/2 and κ<0.395.\"",
       "is_main": true,
       "lean_theorem": "AntimagicTrees.constants_bounds",
       "lean_statement_sha256": "275ded09db537737f231136e7df08ee9e57a2581e724eb70ac7ffbb11c58cc94",
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "inapplicable",
-      "justification": "The three numerical inequalities are stated as written, with the strict and non-strict signs of the source and with exact decimal constants. The infimum is over a nonempty set that is bounded below, so AntimagicTrees.gamma is the intended constant."
+      "justification": "The three inequalities are the same, with the same strictness. gamma is the infimum over the admissible densities and kappa the integral of D(g_3) over [0,3]. The strict positive lower bound also excludes the default value 0 of an infimum in Lean."
     },
     {
       "id": "C3",
-      "informal_statement": "Use a minimizer invariant under coordinate exchange and simultaneous reflection\n(x,y)↦(1−x,1−y), with attainment included in the problem.",
+      "informal_statement": "\"Use a minimizer invariant under coordinate exchange and simultaneous reflection\n(x,y)↦(1−x,1−y), with attainment included in the problem.\"",
       "is_main": true,
       "lean_theorem": "AntimagicTrees.minimizer_exists_unique",
       "lean_statement_sha256": "29d3bd84e34ee320473a6f85909158bbd71622b6a07f889c84204b92c770bfeb",
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "inapplicable",
-      "justification": "Lean gives a density that is admissible, minimal, invariant almost everywhere under the exchange of coordinates and under the simultaneous reflection, and has the value AntimagicTrees.gamma. It also proves more than the quoted sentence: every admissible density with that value agrees with this one almost everywhere."
+      "justification": "Lean gives an admissible density with the value gamma that is minimal among all admissible densities and has both symmetries up to a null set, which is the right sense for densities. It adds that every admissible density with the value gamma agrees with it almost everywhere."
     },
     {
       "id": "C4",
@@ -54,7 +54,7 @@
       "counts_as_lean": true,
       "witness_coverage": "required",
       "nonvacuous_witness": "AntimagicTrees.Sanity.uniform_lower_bound_nonvacuous",
-      "justification": "The first inequality is the claimed bound with G(T) written as AntimagicTrees.rate. The order of the quantifiers is the minimizer, B, C, the sequence, the error, then M, then the tree, the lists and Z, which is the uniformity of the source. The statement holds for every symmetric minimizer and does not need the sequence to be nonnegative. The witness meets the outer hypotheses, and AntimagicTrees.Sanity.sparseData_example_all meets the inner ones for every m from 2 on."
+      "justification": "This is the second of the three conclusions, -(m * rate f T) - delta * m <= log(N/m!), with positivity of N as the first. The conditions on the lists and on Z are those of the source: 0 lies in every list, every list has at most B elements, nonzero offsets and forbidden values lie in [m+1, C m], and the number of exceptions is at most eps(m) m with eps tending to zero. M depends on f, B, C, eps and delta only. The three terms of G(T) are those of the source. AntimagicTrees.Sanity.sparseData_example_all shows that the inner conditions can be met for every m >= 2 with a nontrivial list and a forbidden value."
     },
     {
       "id": "C5",
@@ -66,22 +66,22 @@
       "counts_as_lean": true,
       "witness_coverage": "required",
       "nonvacuous_witness": "AntimagicTrees.Sanity.uniform_lower_bound_nonvacuous",
-      "justification": "The second inequality is the claimed linear bound, written as AntimagicTrees.linearBound, under the same hypotheses and with the same uniform threshold as the bound with G(T)."
+      "justification": "This is the third conclusion, linearBound T - delta * m <= log(N/m!), under the same conditions as the bound with G(T), where linearBound is -gamma m + l/20 + (gamma - kappa) b. AntimagicTrees.Sanity.sparseData_example_all shows that the inner conditions can be met."
     },
     {
       "id": "C6",
-      "informal_statement": "There is an absolute constant C_0 such that, uniformly over all trees with m\nedges, −γm+ℓ/20+(γ−κ)b−o(m) ≤ log(A(T)/m!) ≤ −γm+C_0·ℓ·log(em/ℓ)+o(m).",
+      "informal_statement": "\"There is an absolute constant C_0 such that, uniformly over all trees with m\nedges, −γm+ℓ/20+(γ−κ)b−o(m) ≤ log(A(T)/m!) ≤ −γm+C_0·ℓ·log(em/ℓ)+o(m).\"",
       "is_main": true,
       "lean_theorem": "AntimagicTrees.tree_count_bounds",
       "lean_statement_sha256": "7e8be4524e23dd35ee8633c83df82011b720496082d432a21e5b0133cd5eb91c",
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "inapplicable",
-      "justification": "One real constant stands before the error, so it is absolute. The threshold M stands before the tree, so both bounds are uniform over trees with m edges. For m at least 1 a tree has at least two leaves, by AntimagicTrees.numBranch_add_two_le, so the quotient in the upper bound is genuine."
+      "justification": "Both inequalities hold for every tree with m >= M edges, M depends only on delta, and C_0 is chosen before delta, so it is absolute. Positivity of the count is part of the statement."
     },
     {
       "id": "C7",
-      "informal_statement": "log(A(P_{m+1})/m!)=−γm+o(m). [Theorem context: Part (B). log(A(P_{m+1})/m!) = -γm + o(m) for the path with m edges.]",
+      "informal_statement": "\"Hence log(A(P_{m+1})/m!)=−γm+o(m)\". [Theorem context: Part (B). log(A(P_{m+1})/m!) = -γm + o(m) for the path with m edges.]",
       "is_main": true,
       "lean_theorem": "AntimagicTrees.path_rate",
       "lean_statement_sha256": "148175179077b8712a87fa2f83b2e987b8aa2867e85d7fa816b07f466aeda715",
@@ -89,7 +89,7 @@
       "counts_as_lean": true,
       "witness_coverage": "required",
       "nonvacuous_witness": "AntimagicTrees.Sanity.path_rate_nonvacuous",
-      "justification": "For every positive error there is a threshold beyond which the count for the path is positive and the logarithm differs from the main term by at most that error times m. This is the claimed asymptotic equality for the path with m edges."
+      "justification": "The two-sided bound |log(A/m!) + gamma m| <= delta m for all m >= M, for every delta > 0, is the meaning of -gamma m + o(m) in the source. The graph is the path on the vertices 0 to m, which has m edges. Positivity of the count is part of the statement."
     },
     {
       "id": "C8",
@@ -101,11 +101,11 @@
       "counts_as_lean": true,
       "witness_coverage": "required",
       "nonvacuous_witness": "AntimagicTrees.Sanity.paths_minimize_nonvacuous",
-      "justification": "The first inequality is the claimed lower bound, with a threshold that does not depend on the tree. Positivity of the count is stated next to it."
+      "justification": "The inequality -gamma m - delta m <= log(A(T)/m!) holds for every tree with m >= M edges, with M independent of the tree and with a positive count."
     },
     {
       "id": "C9",
-      "informal_statement": "Paths asymptotically minimize the number of antimagic labelings\namong trees, on the exponential scale. [Theorem context: Part (B). Uniformly over the trees with m edges, A(T) > 0, log(A(T)/m!) ≥ -γm - o(m) and log(A(T)/m!) ≥ log(A(P_{m+1})/m!) - o(m).]",
+      "informal_statement": "\"Paths asymptotically minimize the number of antimagic labelings\namong trees, on the exponential scale\". [Theorem context: Part (B). Uniformly over the trees with m edges, A(T) > 0, log(A(T)/m!) ≥ -γm - o(m) and log(A(T)/m!) ≥ log(A(P_{m+1})/m!) - o(m).]",
       "is_main": true,
       "lean_theorem": "AntimagicTrees.paths_minimize",
       "lean_statement_sha256": "93f97a1e0e3cf08b9084dcd02322aeac9aa07b87fe8234a814a03965d571af40",
@@ -113,7 +113,7 @@
       "counts_as_lean": true,
       "witness_coverage": "required",
       "nonvacuous_witness": "AntimagicTrees.Sanity.paths_minimize_nonvacuous",
-      "justification": "The second inequality compares the count for an arbitrary tree with the count for the path with the same number of edges, up to a factor that is subexponential in m, uniformly over trees. This is minimality on the exponential scale. Exact minimality for a given size is neither claimed nor stated."
+      "justification": "The inequality log(A(P)/m!) - delta m <= log(A(T)/m!) compares every tree with the path with the same number of edges, uniformly over the trees. This is minimality on the exponential scale. Neither the source nor Lean claims it for a single finite size."
     },
     {
       "id": "C10",
@@ -125,11 +125,11 @@
       "counts_as_lean": true,
       "witness_coverage": "required",
       "nonvacuous_witness": "AntimagicTrees.Sanity.rate_iff_leaves_nonvacuous",
-      "justification": "The equivalence is stated for every sequence of trees, with no condition on how the numbers of edges vary. Both sides use the reading of o(m) that the source fixes: a condition on the members with many edges."
+      "justification": "The equivalence is stated for an arbitrary sequence of trees with arbitrary edge numbers, and both sides restrict only the members with many edges, as the reading of o(m) in the source says. Positivity of the count belongs to the left side, which is the reading with log 0 = -infinity."
     },
     {
       "id": "C11",
-      "informal_statement": "There are absolute constants m_0 and C_1 such that for m≥m_0 and 1≤k≤m/10,\n|log(A(B_{m,k})/m!)+k·log 2| ≤ C_1·k²/m.",
+      "informal_statement": "\"There are absolute constants m_0 and C_1 such that for m≥m_0 and 1≤k≤m/10,\n|log(A(B_{m,k})/m!)+k·log 2| ≤ C_1·k²/m.\"",
       "is_main": true,
       "lean_theorem": "AntimagicTrees.spider_count",
       "lean_statement_sha256": "9a280ddd17483e401bd432ed9f93af4e14cbd228daa5b95eedfbf39f44862733",
@@ -137,22 +137,22 @@
       "counts_as_lean": true,
       "witness_coverage": "required",
       "nonvacuous_witness": "AntimagicTrees.Sanity.spider_count_nonvacuous",
-      "justification": "Lean proves the estimate for all m at least 100 and all k from 1 to m/10 with the constant 40. This gives the absolute constants of the claim explicitly. AntimagicTrees.spider_spec identifies the graph with the tree of the source."
+      "justification": "Lean proves the estimate with the explicit constants m_0 = 100 and C_1 = 40, for all m >= 100 and 1 <= k <= m/10. This gives the absolute constants whose existence the source claims. AntimagicTrees.spider_spec shows that the graph is B_{m,k}."
     },
     {
       "id": "C12",
-      "informal_statement": "Since γ≤1/2<log 2, no bound of the form log(A(T)/m!)≥−γn_2−κb−o(m) holds uniformly\nover trees.",
+      "informal_statement": "\"Since γ≤1/2<log 2, no bound of the form log(A(T)/m!)≥−γn_2−κb−o(m) holds uniformly\nover trees.\"",
       "is_main": true,
       "lean_theorem": "AntimagicTrees.no_degree_bound",
       "lean_statement_sha256": "555aeff5083f6f7bf8b88eca6d244320b1d6f39b618a6c1be691a530eaecfab4",
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "inapplicable",
-      "justification": "Lean states the two inequalities for the constants and the failure of the bound. The failure is stronger than the claim: one positive error works for every large m, with a tree that has antimagic labelings."
+      "justification": "Lean proves gamma <= 1/2 < log 2 and, for one delta > 0 and every large m, a tree with a positive count for which log(A(T)/m!) is below -gamma n_2 - kappa b - delta m. So no uniform bound of the stated form holds. Lean proves more than the failure for some arbitrarily large m."
     },
     {
       "id": "C13",
-      "informal_statement": "A uniformly random edge labeling of the path with m edges is\nantimagic with probability exp(−γm+o(m)). [Theorem context: Part (B). log(A(P_{m+1})/m!) = -γm + o(m) for the path with m edges.]",
+      "informal_statement": "\"A uniformly random edge labeling of the path with m edges is\nantimagic with probability exp(−γm+o(m))\". [Theorem context: Part (B). log(A(P_{m+1})/m!) = -γm + o(m) for the path with m edges.]",
       "is_main": true,
       "lean_theorem": "AntimagicTrees.path_rate",
       "lean_statement_sha256": "148175179077b8712a87fa2f83b2e987b8aa2867e85d7fa816b07f466aeda715",
@@ -160,22 +160,22 @@
       "counts_as_lean": true,
       "witness_coverage": "required",
       "nonvacuous_witness": "AntimagicTrees.Sanity.path_rate_nonvacuous",
-      "justification": "A tree with m edges has m! edge labelings, so the probability is the quotient whose logarithm the theorem estimates. The bound for the logarithm for every positive error is the claimed exponential form."
+      "justification": "The probability is A(P)/m!, because a tree with m edges has m! labelings (AntimagicTrees.card_equiv). Lean states the positive count and the bound for the logarithm, which is the same as exp(-gamma m + o(m))."
     },
     {
       "id": "C14",
-      "informal_statement": "For the path with m edges, the lists {0, m+1} at all vertices and Z = {m+1}, the count N is 0.",
+      "informal_statement": "\"for the path with m edges, F_v={0,m+1} for every v and\nZ={m+1}, no bijection is counted by N\".",
       "is_main": false,
       "lean_theorem": "AntimagicTrees.sparsity_needed",
       "lean_statement_sha256": "1ddee19c866e3fc802e34a415268eba945e1b9bcf0f1f828748551790e9f5103",
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "inapplicable",
-      "justification": "The path, the list {0, m+1} at every vertex and the set {m+1} are those of the source, and the count is zero. Lean states this for every natural number m."
+      "justification": "The lists {0, m+1} at every vertex and the forbidden set {m+1} are those of the source, and the count is zero for every natural number m."
     },
     {
       "id": "C15",
-      "informal_statement": "For d ≥ 1, uniformSum d is nonnegative, is zero at every point outside [0,d], and is the density of the sum of d independent uniform variables on [0,1].",
+      "informal_statement": "\"g_d is the density of the sum of d independent uniform [0,1] variables, extended by\nzero outside [0,d].\"",
       "is_main": false,
       "lean_theorem": "AntimagicTrees.uniformSum_law",
       "lean_statement_sha256": "3e174380610b1c7ff537ced650454191a3e46cda3c2c237e19f5ff4e9587bf9d",
@@ -183,11 +183,11 @@
       "counts_as_lean": true,
       "witness_coverage": "required",
       "nonvacuous_witness": "AntimagicTrees.Sanity.uniformSum_law_nonvacuous",
-      "justification": "For every d at least 1 the function is nonnegative, vanishes outside [0,d], and is the density of the law of the sum of d independent uniform variables, as an equality of measures. The source needs only d at least 2."
+      "justification": "For every d >= 1 the law of the sum of d independent uniform variables on [0,1] is the measure with density uniformSum d, and this function is nonnegative and zero at every point outside [0,d]."
     },
     {
       "id": "C16",
-      "informal_statement": "Let B_{m,k} be the tree with m edges formed by a hub, m−2k leaves adjacent to the\nhub, and k legs of length two at the hub.",
+      "informal_statement": "\"Let B_{m,k} be the tree with m edges formed by a hub, m−2k leaves adjacent to the\nhub, and k legs of length two at the hub.\"",
       "is_main": false,
       "lean_theorem": "AntimagicTrees.spider_spec",
       "lean_statement_sha256": "11905991d792b8be0f98166f18545de41eb4578bf877dae8f7cc46ba552682d3",
@@ -195,442 +195,441 @@
       "counts_as_lean": true,
       "witness_coverage": "required",
       "nonvacuous_witness": "AntimagicTrees.Sanity.spider_spec_nonvacuous",
-      "justification": "For 2k at most m Lean proves that the graph is a tree, that the hub has degree m-k, that it has m-2k neighbours that are leaves and k neighbours of degree two that lead to a further leaf, and that no other vertices exist. This determines the tree of the source up to the names of the vertices."
+      "justification": "For 2k <= m the graph is a tree on m + 1 vertices, so it has m edges. Its hub has degree m - k, with m - 2k neighbours that are leaves and k neighbours of degree two that are each joined to a leaf. Every vertex is the hub, a neighbour of the hub or a neighbour of such a neighbour. This determines B_{m,k}. Both subtractions are genuine for 2k <= m."
     }
   ],
   "footgun_signoffs": [
     {
       "declaration": "AntimagicTrees.Admissible",
       "kind": "junk_value_api",
-      "justification": "The flagged term is Real.log in the field entropy_integrable. At a point where f is 0, Lean has Real.log 0 = 0, so the integrand is 0, which is the convention 0 log 0 = 0 of the source. The field nonneg rules out negative arguments, so no other default value of the logarithm occurs."
+      "justification": "Real.log occurs in f log f, where log 0 = 0 gives the convention 0 log 0 = 0. A marginal integral that does not exist has the value 0 in Lean and so cannot satisfy the condition that it equals 1. The sum density may be nonintegrable on exceptional lines, which form a null set."
     },
     {
       "declaration": "AntimagicTrees.Admissible.mk",
       "kind": "junk_value_api",
-      "justification": "The logarithm at 0 gives 0 log 0 = 0, the convention of the source. The marginal integrals are required to equal 1, so a default value 0 cannot satisfy them. For an admissible density the slices of the sum density exist for almost every s, so a default value can occur only on a null set."
+      "justification": "The constructor carries the fields of the structure. A nonintegrable marginal slice would give 0 and not 1, and log 0 = 0 is the convention 0 log 0 = 0 in f log f."
     },
     {
       "declaration": "AntimagicTrees.Admissible.rec",
       "kind": "junk_value_api",
-      "justification": "This is the generated eliminator of AntimagicTrees.Admissible. It repeats the fields of the structure and adds no further use of the integral or the logarithm."
+      "justification": "The recursor is generated from the same fields and adds no condition. The integrals equal to 1 exist, and log 0 = 0 is the convention 0 log 0 = 0."
     },
     {
       "declaration": "AntimagicTrees.D",
       "kind": "junk_value_api",
-      "justification": "At u = 1 the logarithm of 0 is 0 in Lean, so the value is 1, which is the convention 0 log 0 = 0 of the source. AntimagicTrees.Sanity.D_example checks the values at 0 and 1."
+      "justification": "At u = 1 the product is 0 * log 0 = 0, so D 1 = 1, the convention of the source. For u > 1 Lean takes the logarithm of the absolute value. In the compared statements the arguments lie in [0,1] up to null sets."
     },
     {
       "declaration": "AntimagicTrees.Phi",
       "kind": "junk_value_api",
-      "justification": "For an admissible density the integrand is integrable, by AntimagicTrees.Admissible.integrableOn_D, so the interval integral is genuine."
+      "justification": "For an admissible f the function D(sumDensity f s) is integrable on (0,2] (AntimagicTrees.Admissible.integrableOn_D) and f log f is integrable by assumption, so both terms are genuine."
     },
     {
       "declaration": "AntimagicTrees.antimagicCount",
       "kind": "junk_value_api",
-      "justification": "The type counted is a set of bijections between finite types, so it is finite and the count is the true number."
+      "justification": "Nat.card is taken of a subtype of the bijections between two finite sets, so it is the true number."
     },
     {
       "declaration": "AntimagicTrees.antimagic_tree_rate",
       "kind": "division_operator",
-      "justification": "The divisor m! is never zero. The other divisors are the literals 2 and 10, the number of leaves, which is at least 2 for m at least 1, and m in the estimate of (C), where m is at least a positive threshold."
+      "justification": "The divisors are numerals, m!, the number of leaves, and m in the estimate for the spider, where m >= m_0 > 0. A tree with an edge has a leaf, and for m = 0 the term with the number of leaves is 0."
     },
     {
       "declaration": "AntimagicTrees.antimagic_tree_rate",
       "kind": "junk_value_api",
-      "justification": "Positivity of the count is stated next to every bound for its logarithm, so no logarithm of a zero count is used. The logarithm of 2 is genuine, and the logarithm in the upper bound of (B) has a positive argument for m at least 1."
+      "justification": "Real.log 0 = 0 in Lean. The statement also asserts that the count is positive, and m! is positive, so the logarithm is a genuine one. In the last clause the count is positive inside the denied statement, and AntimagicTrees.no_degree_bound gives the failure for trees with a positive count."
     },
     {
       "declaration": "AntimagicTrees.antimagic_tree_rate",
       "kind": "nat_truncating_sub",
-      "justification": "Every minus sign in this statement is a negation or a subtraction of real numbers, for example -(m * rate f T) - δ * m with δ real and m cast to the reals. No subtraction of natural numbers is written in it, so nothing is truncated here. The difference m - k inside AntimagicTrees.spider has its own entry, and part (C) assumes k at most m/10."
+      "justification": "The flagged subtraction is between real numbers, so nothing is truncated."
     },
     {
       "declaration": "AntimagicTrees.constants_bounds",
       "kind": "division_operator",
-      "justification": "The only division is the literal 1/2 in the real numbers."
+      "justification": "The divisor is the numeral 2."
     },
     {
       "declaration": "AntimagicTrees.entropy",
       "kind": "junk_value_api",
-      "justification": "The logarithm at 0 gives 0 log 0 = 0. The integrand is integrable for an admissible density, by the field entropy_integrable of AntimagicTrees.Admissible, so the integral is genuine there."
+      "justification": "For an admissible f the integrand f log f is integrable by the field entropy_integrable, so the integral is genuine. log 0 = 0 gives 0 log 0 = 0."
     },
     {
       "declaration": "AntimagicTrees.gamma",
       "kind": "junk_value_api",
-      "justification": "The set of values is nonempty by AntimagicTrees.admissible_uniform and bounded below by AntimagicTrees.bddBelow_Phi, so the infimum is genuine. It is attained by AntimagicTrees.minimizer_exists_unique."
+      "justification": "The set of values is nonempty (AntimagicTrees.admissible_uniform) and bounded below (AntimagicTrees.bddBelow_Phi), so the infimum is genuine."
     },
     {
       "declaration": "AntimagicTrees.goodCount",
       "kind": "junk_value_api",
-      "justification": "The type counted is a set of bijections between finite types, so it is finite and the count is the true number."
+      "justification": "Nat.card is taken of a subtype of the bijections between two finite sets, so it is the true number."
     },
     {
       "declaration": "AntimagicTrees.kappa",
       "kind": "junk_value_api",
-      "justification": "The integrand is integrable by AntimagicTrees.integrable_D_uniformSum, so the interval integral is genuine."
+      "justification": "The integrand D(g_3) is integrable (AntimagicTrees.integrable_D_uniformSum), so the interval integral is genuine."
     },
     {
       "declaration": "AntimagicTrees.linearBound",
       "kind": "division_operator",
-      "justification": "The only divisor is the literal 20."
+      "justification": "The divisor is the numeral 20."
     },
     {
       "declaration": "AntimagicTrees.linearBound",
       "kind": "nat_truncating_sub",
-      "justification": "The flagged term is gamma - kappa, a difference of two real constants. The numbers of leaves and of branch vertices are cast to the reals and are not subtracted from each other, so nothing is truncated."
+      "justification": "The flagged subtraction is between real numbers, so nothing is truncated."
     },
     {
       "declaration": "AntimagicTrees.load",
       "kind": "division_operator",
-      "justification": "The divisor is m. For m = 0 Lean gives the value 0. The theorems that use it are asymptotic, and their threshold may be taken at least 2."
+      "justification": "The divisor is m. For m = 0 Lean gives 0. The asymptotic statements can take M >= 2, so this case carries no claim."
     },
     {
       "declaration": "AntimagicTrees.no_degree_bound",
       "kind": "division_operator",
-      "justification": "The divisor m! is never zero. The other division is the literal 1/2."
+      "justification": "The divisors are m! and numerals, which are not zero."
     },
     {
       "declaration": "AntimagicTrees.no_degree_bound",
       "kind": "junk_value_api",
-      "justification": "The tree in the statement is required to have a positive count, so the logarithm is genuine. The logarithm of 2 is genuine."
+      "justification": "The tree in the statement has a positive count, so the logarithm of the ratio is genuine. log 2 is an ordinary logarithm."
     },
     {
       "declaration": "AntimagicTrees.no_degree_bound",
       "kind": "nat_truncating_sub",
-      "justification": "The flagged expression -gamma * numDegree T 2 - kappa * numBranch T - δ * m is real: gamma, kappa and δ are real, and the counts and m are cast to the reals. Nothing is truncated."
+      "justification": "The flagged subtraction is between real numbers, so nothing is truncated."
     },
     {
       "declaration": "AntimagicTrees.path_rate",
       "kind": "division_operator",
-      "justification": "The divisor m! is never zero."
+      "justification": "The divisors are m! and numerals, which are not zero."
     },
     {
       "declaration": "AntimagicTrees.path_rate",
       "kind": "junk_value_api",
-      "justification": "The theorem states that the count for the path is positive, so the logarithm is genuine."
+      "justification": "Real.log 0 = 0 in Lean. The statement also asserts that the count is positive, and m! is positive, so the logarithm is a genuine one."
     },
     {
       "declaration": "AntimagicTrees.paths_minimize",
       "kind": "division_operator",
-      "justification": "The divisor m! is never zero."
+      "justification": "The divisors are m! and numerals, which are not zero."
     },
     {
       "declaration": "AntimagicTrees.paths_minimize",
       "kind": "junk_value_api",
-      "justification": "The theorem states that the count of every tree with m edges is positive beyond the threshold. The path is one of these trees, so both logarithms are genuine."
+      "justification": "Real.log 0 = 0 in Lean. The statement also asserts that the count is positive, and m! is positive, so the logarithm is a genuine one. The path is one of the trees, so its count is positive as well for m >= M."
     },
     {
       "declaration": "AntimagicTrees.paths_minimize",
       "kind": "nat_truncating_sub",
-      "justification": "The flagged differences subtract the real number δ * m from the real numbers -gamma * m and Real.log (antimagicCount (SimpleGraph.pathGraph (m + 1)) / m.factorial). Nothing is truncated."
+      "justification": "The flagged subtraction is between real numbers, so nothing is truncated."
     },
     {
       "declaration": "AntimagicTrees.rate",
       "kind": "division_operator",
-      "justification": "The divisor is m. For m = 0 Lean gives the value 0. The theorems that use it are asymptotic, and their threshold may be taken at least 2."
+      "justification": "The divisor is m. For m = 0 Lean gives 0. The asymptotic statements can take M >= 2, so this case carries no claim."
     },
     {
       "declaration": "AntimagicTrees.rate",
       "kind": "junk_value_api",
-      "justification": "For a symmetric minimizer and m at least 2 the integrands are integrable: AntimagicTrees.integrable_D_load gives this for the product form of the minimizer, and AntimagicTrees.IsPotential.rate_congr shows that the value is the same for every symmetric minimizer."
+      "justification": "For a tree with m >= 2 edges and an admissible f the load lies in [0,1] almost everywhere and vanishes outside a bounded interval, so the integrals are genuine. AntimagicTrees.IsPotential.rate_congr shows that the value is the same for every symmetric minimizer."
     },
     {
       "declaration": "AntimagicTrees.rate",
       "kind": "nat_truncating_sub",
-      "justification": "The flagged term is a difference of two values of AntimagicTrees.D, which are real numbers. The number of leaves and m are cast to the reals before the division. Nothing is truncated."
+      "justification": "The flagged subtraction is between real numbers, so nothing is truncated."
     },
     {
       "declaration": "AntimagicTrees.rate_iff_leaves",
       "kind": "division_operator",
-      "justification": "The divisor is the factorial of the number of edges, which is never zero."
+      "justification": "The divisor is the factorial of the number of edges, which is positive."
     },
     {
       "declaration": "AntimagicTrees.rate_iff_leaves",
       "kind": "junk_value_api",
-      "justification": "The left side of the equivalence requires a positive count for the members with many edges, so the logarithm is genuine."
+      "justification": "Real.log 0 = 0 in Lean. Positivity of the count is part of the left side of the equivalence, which is the reading with log 0 = -infinity."
     },
     {
       "declaration": "AntimagicTrees.spider",
       "kind": "nat_truncating_sub",
-      "justification": "For k at most m the difference m-k is the usual one. AntimagicTrees.spider_spec assumes 2k at most m, and AntimagicTrees.spider_count assumes k at most m/10, so both use the genuine difference."
+      "justification": "m - k is truncated for k > m. The definition allows this case. AntimagicTrees.spider_spec assumes 2k <= m, and AntimagicTrees.spider_count assumes k <= m/10, where the subtraction is genuine."
     },
     {
       "declaration": "AntimagicTrees.spider_count",
       "kind": "division_operator",
-      "justification": "The divisor m! is never zero. The divisor m is at least 100, and the divisor 10 is a literal."
+      "justification": "The divisors are 10, m! and m, and m >= 100."
     },
     {
       "declaration": "AntimagicTrees.spider_count",
       "kind": "junk_value_api",
-      "justification": "The theorem states that the count is positive, so its logarithm is genuine. The logarithm of 2 is genuine."
+      "justification": "Real.log 0 = 0 in Lean. The statement also asserts that the count is positive, and m! is positive, so the logarithm is a genuine one."
     },
     {
       "declaration": "AntimagicTrees.spider_spec",
       "kind": "nat_truncating_sub",
-      "justification": "The hypothesis is 2k at most m, so m-k and m-2k are the usual differences."
+      "justification": "m - k and m - 2k are genuine, because the theorem assumes 2k <= m."
     },
     {
       "declaration": "AntimagicTrees.sumDensity",
       "kind": "junk_value_api",
-      "justification": "For an admissible density the integral over a slice exists for almost every s, and AntimagicTrees.Admissible.integrable_sumDensity gives an integrable function of s. The default value 0 can occur only on a null set."
+      "justification": "For an admissible f the slice integral exists for almost every s. Lean gives 0 on the exceptional null set, which changes no outer integral."
     },
     {
       "declaration": "AntimagicTrees.tree_count_bounds",
       "kind": "division_operator",
-      "justification": "The divisor m! is never zero. The number of leaves is at least 2 for m at least 1, by AntimagicTrees.numBranch_add_two_le."
+      "justification": "The divisors are m! and the number of leaves. A tree with an edge has a leaf, and for m = 0 the term with the number of leaves is multiplied by 0."
     },
     {
       "declaration": "AntimagicTrees.tree_count_bounds",
       "kind": "junk_value_api",
-      "justification": "The theorem states that the count is positive, so its logarithm is genuine. The argument of the logarithm in the upper bound is positive for m at least 1."
+      "justification": "Real.log 0 = 0 in Lean. The statement also asserts that the count is positive, and m! is positive, so the logarithm is a genuine one. The argument e m / l of the other logarithm is positive, because a tree with an edge has a leaf. For m = 0 the term is 0."
     },
     {
       "declaration": "AntimagicTrees.tree_count_bounds",
       "kind": "nat_truncating_sub",
-      "justification": "The flagged term linearBound T - δ * m is a difference of two real numbers, and -gamma * m is a real negation. Nothing is truncated."
+      "justification": "The flagged subtraction is between real numbers, so nothing is truncated."
     },
     {
       "declaration": "AntimagicTrees.uniformSum",
       "kind": "nat_truncating_sub",
-      "justification": "The flagged term s - x is a difference of two real numbers. The natural number argument is handled by the pattern d + 2 and the recursive call at d + 1, without subtraction. Nothing is truncated."
+      "justification": "The flagged subtraction s - x is between real numbers, so nothing is truncated."
     },
     {
       "declaration": "AntimagicTrees.uniform_lower_bound",
       "kind": "division_operator",
-      "justification": "The divisor m! is never zero."
+      "justification": "The divisor is m!, which is positive."
     },
     {
       "declaration": "AntimagicTrees.uniform_lower_bound",
       "kind": "junk_value_api",
-      "justification": "The theorem states that the count is positive, so the logarithm in both inequalities is genuine."
+      "justification": "Real.log 0 = 0 in Lean. The statement also asserts that the count is positive, and m! is positive, so the logarithm is a genuine one."
     },
     {
       "declaration": "AntimagicTrees.uniform_lower_bound",
       "kind": "nat_truncating_sub",
-      "justification": "The flagged expressions -(m * rate f T) - δ * m and linearBound T - δ * m are real: rate, linearBound and δ are real, and m is cast to the reals. Nothing is truncated."
+      "justification": "The flagged subtraction is between real numbers, so nothing is truncated."
     }
   ],
   "domain_model_checks": [
     {
       "decl": "AntimagicTrees.numBranch",
       "discipline": "pure-math",
-      "canonical_reference": "R. Diestel, Graph Theory (Springer); our write-up, the definitions before the main theorem.",
+      "canonical_reference": "Defined by this work, in the definitions of Section 0 of the written proof",
       "restrictions": [],
       "stated_in": [
         "definition"
       ],
       "fidelity": "exact",
-      "notes": "The number of vertices whose degree in T is at least 3. The graph T is any graph on m + 1 vertices, and the definition does not assume that it is a tree."
+      "notes": "The number of vertices of degree at least three, for any graph on the vertices 0 to m. The definition does not assume that the graph is a tree."
     },
     {
       "decl": "AntimagicTrees.spider",
       "discipline": "pure-math",
-      "canonical_reference": "Defined by this work, in part (C) of the main theorem.",
+      "canonical_reference": "Defined by this work, in part (C) of the theorem in Section 0 of the written proof",
       "restrictions": [],
       "stated_in": [
         "definition"
       ],
       "fidelity": "exact",
-      "notes": "A graph on the vertices 0, ..., m, defined for any natural numbers m and k. The definition assumes no relation between m and k. When k is less than m, the vertex 0 is joined to 1, ..., m - k, each j from 1 to k is joined to m - k + j, and there are no other edges. When k is at least m, the difference m - k is 0 in Lean and the graph has no edges, because the second rule would then join j to itself and SimpleGraph.fromRel leaves out loops. AntimagicTrees.spider_spec assumes 2k at most m and proves that the graph is then the tree with a hub, m - 2k leaves at the hub and k legs of length two."
+      "notes": "Two different vertices are adjacent if, in one of the two orders, they are 0 and b with 1 <= b <= m - k, or a and m - k + a with 1 <= a <= k. The definition assumes nothing about m and k, and m - k is 0 for k > m. AntimagicTrees.spider_spec assumes 2k <= m and shows that the graph is then the tree B_{m,k}."
     },
     {
       "decl": "AntimagicTrees.numDegree",
       "discipline": "pure-math",
-      "canonical_reference": "R. Diestel, Graph Theory (Springer); our write-up, the definitions before the main theorem.",
+      "canonical_reference": "R. Diestel, Graph Theory, Springer (degree of a vertex); our write-up states it in Section 0 of the written proof",
       "restrictions": [],
       "stated_in": [
         "definition"
       ],
       "fidelity": "exact",
-      "notes": "The number of vertices whose degree in T equals d. Both the graph T on m + 1 vertices and the number d are arbitrary."
+      "notes": "The number of vertices of degree exactly d, for any graph on the vertices 0 to m and any natural number d, also d = 0."
     },
     {
       "decl": "AntimagicTrees.antimagicCount",
       "discipline": "pure-math",
-      "canonical_reference": "N. Hartsfield and G. Ringel, Pearls in Graph Theory (Academic Press, 1990); our write-up, the definitions before the main theorem.",
+      "canonical_reference": "N. Hartsfield and G. Ringel, Pearls in Graph Theory, Academic Press, 1990 (antimagic labelings); our write-up states it in Section 0 of the written proof",
       "restrictions": [],
       "stated_in": [
         "definition"
       ],
       "fidelity": "exact",
-      "notes": "The number of bijections from the edges of T onto the m labels for which the vertex sums are pairwise distinct. T is any graph on m + 1 vertices. If T does not have exactly m edges, there is no such bijection and the value is 0."
+      "notes": "The number of bijections from the edges onto the m labels for which the vertex sums are pairwise different. The definition takes any graph on the vertices 0 to m. If the number of edges is not m, there is no bijection and the value is 0."
     },
     {
       "decl": "AntimagicTrees.vertexSum",
       "discipline": "pure-math",
-      "canonical_reference": "N. Hartsfield and G. Ringel, Pearls in Graph Theory (Academic Press, 1990); our write-up, the definitions before the main theorem.",
+      "canonical_reference": "N. Hartsfield and G. Ringel, Pearls in Graph Theory, Academic Press, 1990 (antimagic labelings); our write-up states it in Section 0 of the written proof",
       "restrictions": [],
       "stated_in": [
         "definition"
       ],
       "fidelity": "exact",
-      "notes": "The sum of the labels of the edges at v, where the label of an edge e is its image under the bijection plus one, so that the labels are 1, ..., m. A vertex without edges has the sum 0."
+      "notes": "The sum of the labels sigma(e) + 1 over the edges e at v, a natural number. The value is 0 at a vertex without edges."
     },
     {
       "decl": "AntimagicTrees.linearBound",
       "discipline": "pure-math",
-      "canonical_reference": "Defined by this work, in part (A) of the main theorem.",
+      "canonical_reference": "Defined by this work, as the linear bound in parts (A) and (B) of the theorem in Section 0 of the written proof",
       "restrictions": [],
       "stated_in": [
         "definition"
       ],
       "fidelity": "exact",
-      "notes": "The number -gamma m + l/20 + (gamma - kappa) b, where gamma is AntimagicTrees.gamma, kappa is AntimagicTrees.kappa, l is the number of vertices of degree 1 and b the number of vertices of degree at least 3. The definition does not assume that T is a tree."
+      "notes": "The real number -gamma m + n_1/20 + (gamma - kappa) b, where n_1 is the number of vertices of degree one and b is numBranch. The definition takes any graph on the vertices 0 to m."
     },
     {
       "decl": "AntimagicTrees.kappa",
       "discipline": "pure-math",
-      "canonical_reference": "Defined by this work, in the definitions before the main theorem.",
+      "canonical_reference": "Defined by this work, in the definitions of Section 0 of the written proof",
       "restrictions": [],
       "stated_in": [
         "definition"
       ],
       "fidelity": "exact",
-      "notes": "The integral over [0, 3] of AntimagicTrees.D applied to the function AntimagicTrees.uniformSum 3."
+      "notes": "The integral of D(uniformSum 3 s) over s from 0 to 3. The definition itself gives no bound for the value. AntimagicTrees.constants_bounds proves that it is below 0.395."
     },
     {
       "decl": "AntimagicTrees.uniformSum",
       "discipline": "pure-math",
-      "canonical_reference": "P. Hall, The distribution of means for samples of size N drawn from a population in which the variate takes values between 0 and 1, all such values being equally probable, Biometrika 19 (1927); our write-up, the definitions before the main theorem.",
+      "canonical_reference": "P. Hall, The distribution of means for samples of size N drawn from a population in which the variate takes values between 0 and 1, all such values being equally probable, Biometrika 19, 1927; our write-up states it in Section 0 of the written proof",
       "restrictions": [],
       "stated_in": [
         "definition"
       ],
       "fidelity": "exact",
-      "notes": "A recursion in d: the zero function for d = 0, the indicator of [0, 1] for d = 1, and then the integral over x in [0, 1] of the previous function at s - x. AntimagicTrees.uniformSum_law assumes d at least 1 and proves that this is the density of a sum of d independent uniform variables."
+      "notes": "A recursion: the value is 0 for d = 0, the indicator function of [0,1] for d = 1, and the integral of the preceding function at s - x over x from 0 to 1 for larger d. For d = 0 it is not a probability density. AntimagicTrees.uniformSum_law assumes d >= 1 and proves that it is the density of the sum."
     },
     {
       "decl": "AntimagicTrees.D",
       "discipline": "pure-math",
-      "canonical_reference": "Defined by this work, in the definitions before the main theorem.",
+      "canonical_reference": "Defined by this work, in the definitions of Section 0 of the written proof",
       "restrictions": [],
       "stated_in": [
         "definition"
       ],
       "fidelity": "exact",
-      "notes": "The function u + (1 - u) log(1 - u) for every real u. Lean sets log 0 = 0, so the value at u = 1 is 1. The definition does not restrict u to [0, 1]."
+      "notes": "The function u + (1 - u) log(1 - u) for every real u. Lean has log 0 = 0, so the value at 1 is 1. For u > 1 Lean takes the logarithm of the absolute value of 1 - u. The definition does not restrict u to [0,1]."
     },
     {
       "decl": "AntimagicTrees.gamma",
       "discipline": "pure-math",
-      "canonical_reference": "Jacob Oakwood, The exponential growth rate of semi-queens on an ordinary board (certxiv:2612.00063v1), Theorem 1, where the constant appears with the opposite sign; our write-up, the definitions before the main theorem.",
+      "canonical_reference": "Defined by this work, in the definitions of Section 0 of the written proof",
       "restrictions": [],
       "stated_in": [
         "definition"
       ],
       "fidelity": "exact",
-      "notes": "The infimum in the real numbers of the values of AntimagicTrees.Phi on the functions that satisfy AntimagicTrees.Admissible. Lean gives an infimum the value 0 for a set that is empty or not bounded below. AntimagicTrees.minimizer_exists_unique proves that the infimum is attained."
+      "notes": "The infimum of Phi over the admissible densities, as a real number. The definition does not say that the infimum is attained. AntimagicTrees.minimizer_exists_unique proves it."
     },
     {
       "decl": "AntimagicTrees.Admissible",
       "discipline": "pure-math",
-      "canonical_reference": "Defined by this work, in the definitions before the main theorem.",
+      "canonical_reference": "Defined by this work, in the definitions of Section 0 of the written proof",
       "restrictions": [],
       "stated_in": [
         "definition"
       ],
       "fidelity": "exact",
-      "notes": "A measurable nonnegative function on the plane that vanishes outside the unit square, whose integrals over almost every row and column of the square are 1, for which f log f is integrable on the square, and whose sum density is at most 1 almost everywhere. Integrability of f log f is a field of the structure. A density for which that integral is infinite has the value infinity in the variational problem of the source, so leaving it out changes neither the infimum nor the minimizers."
+      "notes": "The conditions are: f is measurable, nonnegative and zero outside the unit square, both marginals equal 1 almost everywhere on [0,1], f log f is integrable over the square, and the sum density is at most 1 almost everywhere. The integrability of f log f is written as a condition. A density for which the integral is infinite has the value infinity in the variational problem, so leaving it out changes neither the infimum nor the minimizers."
     },
     {
       "decl": "AntimagicTrees.sumDensity",
       "discipline": "pure-math",
-      "canonical_reference": "W. Feller, An Introduction to Probability Theory and Its Applications, Volume II (Wiley), for the density of a sum of two random variables; our write-up, the definitions before the main theorem.",
+      "canonical_reference": "Defined by this work, in the definitions of Section 0 of the written proof",
       "restrictions": [],
       "stated_in": [
         "definition"
       ],
       "fidelity": "exact",
-      "notes": "The integral over all real x of f(x, s - x), for any function f of two real variables. Lean gives the value 0 where this integral does not exist."
+      "notes": "The integral of f(x, s - x) over all real x. The definition assumes nothing about f. If the slice is not integrable, the value is 0 in Lean."
     },
     {
       "decl": "AntimagicTrees.Phi",
       "discipline": "pure-math",
-      "canonical_reference": "Defined by this work, in the definitions before the main theorem.",
+      "canonical_reference": "Defined by this work, in the definitions of Section 0 of the written proof",
       "restrictions": [],
       "stated_in": [
         "definition"
       ],
       "fidelity": "exact",
-      "notes": "The sum of the integral of f log f over the unit square and the integral over [0, 2] of AntimagicTrees.D applied to AntimagicTrees.sumDensity f. The definition takes any function f, and Lean gives an integral that does not exist the value 0."
+      "notes": "The sum of entropy f and the integral of D(sumDensity f s) over s from 0 to 2. The definition takes any function f of two real variables and does not assume that it is admissible. An integral that does not exist has the value 0 in Lean."
     },
     {
       "decl": "AntimagicTrees.entropy",
       "discipline": "pure-math",
-      "canonical_reference": "C. E. Shannon, A Mathematical Theory of Communication, Bell System Technical Journal 27 (1948), where the entropy of a density has the opposite sign; our write-up, the definitions before the main theorem.",
+      "canonical_reference": "C. E. Shannon, A mathematical theory of communication, Bell System Technical Journal 27, 1948 (differential entropy, here with the opposite sign); our write-up states it in Section 0 of the written proof",
       "restrictions": [],
       "stated_in": [
         "definition"
       ],
       "fidelity": "exact",
-      "notes": "The integral of f log f over the closed unit square, for any function f of two real variables, with 0 log 0 = 0. Lean gives the value 0 when f log f is not integrable on the square."
+      "notes": "The integral of f log f over the unit square, without a minus sign. The definition assumes nothing about f. If the integrand is not integrable, the value is 0 in Lean."
     },
     {
       "decl": "AntimagicTrees.rate",
       "discipline": "pure-math",
-      "canonical_reference": "Defined by this work, in part (A) of the main theorem.",
+      "canonical_reference": "Defined by this work, as G(T) in part (A) of the theorem in Section 0 of the written proof",
       "restrictions": [],
       "stated_in": [
         "definition"
       ],
       "fidelity": "exact",
-      "notes": "The sum of three terms: the proportion n_2/m times AntimagicTrees.entropy f, the integral over [0, 1] of D(min(1, l/m + w)) - D(l/m), and the integral over s > 1 of D(w), where D is AntimagicTrees.D, w is AntimagicTrees.load f T, l is the number of vertices of degree 1 and n_2 is the number of vertices of degree 2. The definition assumes nothing about f, T or m. Lean gives division by m = 0 the value 0 and an integral that does not exist the value 0."
+      "notes": "The sum of three terms: n_2/m times entropy f, the integral over [0,1] of D(min(1, n_1/m + load)) - D(n_1/m), and the integral of D(load) over s > 1. The definition takes any f and any graph. For m = 0 the quotients are 0 in Lean."
     },
     {
       "decl": "AntimagicTrees.load",
       "discipline": "pure-math",
-      "canonical_reference": "Defined by this work, in part (A) of the main theorem.",
+      "canonical_reference": "Defined by this work, as w in part (A) of the theorem in Section 0 of the written proof",
       "restrictions": [],
       "stated_in": [
         "definition"
       ],
       "fidelity": "exact",
-      "notes": "With n_d the number of vertices of degree d, the function of s given by n_2 times the sum density of f plus the sum over d from 3 to m of n_d times AntimagicTrees.uniformSum d, all divided by m. The sum stops at m, and a graph on m + 1 vertices has no vertex of larger degree. The definition allows m = 0, where Lean gives the value 0."
+      "notes": "The value (n_2 sumDensity f s + the sum over 3 <= d <= m of n_d uniformSum d s)/m. The definition takes any f and any graph on the vertices 0 to m. A vertex of such a graph has degree at most m, so the sum omits no degree. For m = 0 the quotient is 0 in Lean."
     },
     {
       "decl": "AntimagicTrees.goodCount",
       "discipline": "pure-math",
-      "canonical_reference": "Defined by this work, in part (A) of the main theorem.",
+      "canonical_reference": "Defined by this work, as N in part (A) of the theorem in Section 0 of the written proof",
       "restrictions": [],
       "stated_in": [
         "definition"
       ],
       "fidelity": "exact",
-      "notes": "The number of bijections from the edges of T onto the m labels that satisfy AntimagicTrees.IsGood for the lists F and the set Z. T, F and Z are arbitrary, and the value is 0 if T does not have exactly m edges."
+      "notes": "The number of bijections from the edges onto the m labels that satisfy IsGood for the lists F and the set Z. The definition assumes nothing about F, Z or the graph."
     },
     {
       "decl": "AntimagicTrees.IsGood",
       "discipline": "pure-math",
-      "canonical_reference": "Defined by this work, in part (A) of the main theorem.",
+      "canonical_reference": "Defined by this work, in part (A) of the theorem in Section 0 of the written proof",
       "restrictions": [],
       "stated_in": [
         "definition"
       ],
       "fidelity": "exact",
-      "notes": "Two conditions on a labeling: the sums s(v) + a, for a vertex v and an element a of its list, are different for different pairs (v, a), and none of them lies in Z. The lists and Z are arbitrary finite sets of natural numbers."
+      "notes": "The numbers vertexSum + a are different for different pairs (v, a) with a in F v, and none of them lies in Z. F and Z are arbitrary finite sets of natural numbers here. No range and no sparsity is assumed."
     },
     {
       "decl": "AntimagicTrees.IsSparseData",
       "discipline": "pure-math",
-      "canonical_reference": "Defined by this work, in part (A) of the main theorem.",
+      "canonical_reference": "Defined by this work, in part (A) of the theorem in Section 0 of the written proof",
       "restrictions": [],
       "stated_in": [
         "definition"
       ],
       "fidelity": "exact",
-      "notes": "Five conditions on the lists F and the set Z: every list contains 0, every list has at most B elements, the nonzero elements of the lists lie between m + 1 and C m, the elements of Z lie between m + 1 and C m, and the number of elements of Z plus the number of vertices whose list is not {0} is at most epsilon m. The entries are natural numbers, which loses nothing because the source allows only 0 and integers from m + 1 on. The definition assumes nothing about B, C or epsilon. AntimagicTrees.uniform_lower_bound assumes B at least 1, C above 1 and a sequence of values of epsilon that tends to 0."
+      "notes": "The conditions on the lists and the forbidden set: 0 lies in every F v, every F v has at most B elements, the nonzero elements of F v and the elements of Z lie between m + 1 and C m, and the number of elements of Z plus the number of v with F v different from {0} is at most eps m. The definition assumes nothing about B, C and eps. AntimagicTrees.uniform_lower_bound assumes B >= 1, C > 1 and a sequence eps that tends to zero."
     },
     {
       "decl": "AntimagicTrees.IsSymmetricMinimizer",
       "discipline": "pure-math",
-      "canonical_reference": "Defined by this work, in the definitions before the main theorem.",
+      "canonical_reference": "Defined by this work, in the definitions of Section 0 of the written proof",
       "restrictions": [],
       "stated_in": [
         "definition"
       ],
       "fidelity": "exact",
-      "notes": "An admissible density whose value of AntimagicTrees.Phi is at most that of every admissible density, and which is unchanged almost everywhere under the exchange of the coordinates and under the map from (x, y) to (1 - x, 1 - y)."
+      "notes": "f is admissible, Phi f is at most Phi g for every admissible g, and f agrees almost everywhere with its image under the exchange of the coordinates and under (x, y) -> (1 - x, 1 - y). The definition does not say that such an f exists. AntimagicTrees.minimizer_exists_unique proves it."
     }
-  ],
-  "shipped_source_files": 72
+  ]
 }

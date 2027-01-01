@@ -131,9 +131,9 @@
       "resource_type": "publication-preprint"
     },
     {
-      "identifier": "https://mathdiscoveries.org/results/hartsfield-ringel-antimagic",
+      "identifier": "https://github.com/mathdiscoveries/hartsfield-ringel-antimagic",
       "relation": "references",
-      "resource_type": "publication-preprint"
+      "resource_type": "software"
     }
   ],
   "notes": "Written by AI systems. The human author curates the release and has not refereed the proof. No human mathematician has yet refereed the proof."
