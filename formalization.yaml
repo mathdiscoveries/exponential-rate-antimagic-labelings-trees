@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "Exponential rate of antimagic labelings of trees"
-  description: "Lean 4 proofs of thirteen theorems on antimagic labelings of trees. Label the m edges of a tree with 1, ..., m. It is antimagic if the label sums at the vertices are all different. A(T) is the number of antimagic labelings of T. For the path with m edges, log(A/m!) = -γm + o(m), where γ is the value of an explicit variational problem and 0.4018 < γ ≤ 1/2. Uniformly over all trees with m edges, log(A(T)/m!) ≥ -γm - o(m), so on the exponential scale no tree has fewer antimagic labelings than the path. A sequence of trees has the rate of the path exactly if the number of leaves is o(m). A stronger lower bound allows o(m) forbidden sums and bounded-length lists of nonzero offsets, all in [m+1,O(m)]. For a star in which k edges are subdivided, log(A/m!) is within 40k²/m of -k log 2 if m ≥ 100 and 1 ≤ k ≤ m/10. No theorem assumes an external hypothesis. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/exponential-rate-antimagic-labelings-trees"
+  description: "Lean 4 proofs of thirteen theorems on antimagic labelings of trees. Label the m edges of a tree T with 1, ..., m. It is antimagic if the label sums at the vertices are all different. T has A(T) antimagic labelings. For the path with m edges, log(A/m!) = -γm + o(m), where γ is the value of an explicit variational problem and 0.4018 < γ ≤ 1/2. Uniformly over all trees with m edges, log(A(T)/m!) ≥ -γm - o(m), so on the exponential scale no tree has fewer antimagic labelings than the path. A sequence of trees has the rate of the path exactly if the number of leaves is o(m). A stronger lower bound allows o(m) forbidden sums and, at o(m) vertices, bounded-length lists of nonzero offsets, all in [m+1,O(m)]. For a star in which k edges are subdivided, log(A/m!) is within 40k²/m of -k log 2 if m ≥ 100 and 1 ≤ k ≤ m/10. No theorem assumes an external hypothesis. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/exponential-rate-antimagic-labelings-trees"
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -193,10 +193,10 @@ sources:
       - "Tyler B. Hughes"
     id: "mathdisc:hartsfield-ringel-antimagic"
     type: paper
-    location: "https://mathdiscoveries.org/results/exponential-rate-antimagic-labelings-trees"
+    location: "https://mathdiscoveries.org/results/hartsfield-ringel-antimagic"
     relationship: background
     author_endorsement: participated
-    note: "An earlier result of ours. The id names it, and the location is the companion paper, which gives the context. Among the trees with n vertices, 4 ≤ n ≤ 10, only the path has the smallest number of antimagic labelings. It asks whether this holds for every n. That question for a single tree is not answered here, and nothing from the earlier work is used."
+    note: "An earlier result of ours. Its context is given in the companion paper of this package, https://mathdiscoveries.org/results/exponential-rate-antimagic-labelings-trees. Among the trees with n vertices, 4 ≤ n ≤ 10, only the path has the smallest number of antimagic labelings. The earlier paper asks whether this holds for every n. That question for a single tree is not answered here, and nothing from the earlier work is used."
   - title: "Pearls in Graph Theory"
     authors:
       - "Nora Hartsfield"
