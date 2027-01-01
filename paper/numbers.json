@@ -1,0 +1,335 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "gamma > 0.4018",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "kappa < 0.395",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "e^(-2/3) - 1/6 < 0.3468",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "log 2 > 1/2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gamma lies in the proved range",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "only the path is least, m = 2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "only the path is least, m = 3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "only the path is least, m = 4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "only the path is least, m = 5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "only the path is least, m = 6",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "only the path is least, m = 7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "only the path is least, m = 8",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "the error term is needed for m = 5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "leg count of B_(7,1)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "leg count of B_(8,1)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "leg count of B_(8,2)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "the bound 40 k^2/m, k = 1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "the bound 40 k^2/m, k = 2",
+      "ok": true
+    }
+  ],
+  "input_params": [
+    {
+      "key": "pathm",
+      "note": "input_param: most edges of the listed paths",
+      "raw": "10"
+    },
+    {
+      "key": "treem",
+      "note": "input_param: most edges of the listed trees",
+      "raw": "8"
+    }
+  ],
+  "schema": "paper-numbers-v1",
+  "tables": {},
+  "values": {
+    "base": {
+      "auxiliary": false,
+      "key": "base",
+      "note": "",
+      "ratio": null,
+      "raw": "0.6555",
+      "tex": "0.6555",
+      "word": null
+    },
+    "ent": {
+      "auxiliary": false,
+      "key": "ent",
+      "note": "",
+      "ratio": null,
+      "raw": "0.03",
+      "tex": "0.030",
+      "word": null
+    },
+    "gamma": {
+      "auxiliary": false,
+      "key": "gamma",
+      "note": "",
+      "ratio": null,
+      "raw": "0.4224",
+      "tex": "0.4224",
+      "word": null
+    },
+    "linnum": {
+      "auxiliary": false,
+      "key": "linnum",
+      "note": "",
+      "ratio": null,
+      "raw": "-2.013",
+      "tex": "-2.013",
+      "word": null
+    },
+    "lognum": {
+      "auxiliary": false,
+      "key": "lognum",
+      "note": "",
+      "ratio": null,
+      "raw": "-2.014",
+      "tex": "-2.014",
+      "word": null
+    },
+    "path10": {
+      "auxiliary": false,
+      "key": "path10",
+      "note": "",
+      "ratio": null,
+      "raw": "72244",
+      "tex": "72{,}244",
+      "word": "seventy-two thousand two hundred forty-four"
+    },
+    "path3": {
+      "auxiliary": false,
+      "key": "path3",
+      "note": "",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "path4": {
+      "auxiliary": false,
+      "key": "path4",
+      "note": "",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "path5": {
+      "auxiliary": false,
+      "key": "path5",
+      "note": "",
+      "ratio": null,
+      "raw": "16",
+      "tex": "16",
+      "word": "sixteen"
+    },
+    "path6": {
+      "auxiliary": false,
+      "key": "path6",
+      "note": "",
+      "ratio": null,
+      "raw": "92",
+      "tex": "92",
+      "word": "ninety-two"
+    },
+    "path7": {
+      "auxiliary": false,
+      "key": "path7",
+      "note": "",
+      "ratio": null,
+      "raw": "352",
+      "tex": "352",
+      "word": "three hundred fifty-two"
+    },
+    "path8": {
+      "auxiliary": false,
+      "key": "path8",
+      "note": "",
+      "ratio": null,
+      "raw": "1910",
+      "tex": "1910",
+      "word": "one thousand nine hundred ten"
+    },
+    "path9": {
+      "auxiliary": false,
+      "key": "path9",
+      "note": "",
+      "ratio": null,
+      "raw": "10892",
+      "tex": "10{,}892",
+      "word": "ten thousand eight hundred ninety-two"
+    },
+    "pathm": {
+      "auxiliary": false,
+      "key": "pathm",
+      "note": "input_param: most edges of the listed paths",
+      "ratio": null,
+      "raw": "10",
+      "tex": "10",
+      "word": "ten"
+    },
+    "rate10": {
+      "auxiliary": false,
+      "key": "rate10",
+      "note": "",
+      "ratio": null,
+      "raw": "0.392",
+      "tex": "0.392",
+      "word": null
+    },
+    "rate3": {
+      "auxiliary": false,
+      "key": "rate3",
+      "note": "",
+      "ratio": null,
+      "raw": "0.366",
+      "tex": "0.366",
+      "word": null
+    },
+    "rate4": {
+      "auxiliary": false,
+      "key": "rate4",
+      "note": "",
+      "ratio": null,
+      "raw": "0.347",
+      "tex": "0.347",
+      "word": null
+    },
+    "rate5": {
+      "auxiliary": false,
+      "key": "rate5",
+      "note": "",
+      "ratio": null,
+      "raw": "0.403",
+      "tex": "0.403",
+      "word": null
+    },
+    "rate6": {
+      "auxiliary": false,
+      "key": "rate6",
+      "note": "",
+      "ratio": null,
+      "raw": "0.343",
+      "tex": "0.343",
+      "word": null
+    },
+    "rate7": {
+      "auxiliary": false,
+      "key": "rate7",
+      "note": "",
+      "ratio": null,
+      "raw": "0.38",
+      "tex": "0.380",
+      "word": null
+    },
+    "rate8": {
+      "auxiliary": false,
+      "key": "rate8",
+      "note": "",
+      "ratio": null,
+      "raw": "0.381",
+      "tex": "0.381",
+      "word": null
+    },
+    "rate9": {
+      "auxiliary": false,
+      "key": "rate9",
+      "note": "",
+      "ratio": null,
+      "raw": "0.39",
+      "tex": "0.390",
+      "word": null
+    },
+    "tmax": {
+      "auxiliary": false,
+      "key": "tmax",
+      "note": "",
+      "ratio": null,
+      "raw": "0.733",
+      "tex": "0.733",
+      "word": null
+    },
+    "treem": {
+      "auxiliary": false,
+      "key": "treem",
+      "note": "input_param: most edges of the listed trees",
+      "ratio": null,
+      "raw": "8",
+      "tex": "8",
+      "word": "eight"
+    },
+    "treenum": {
+      "auxiliary": false,
+      "key": "treenum",
+      "note": "",
+      "ratio": null,
+      "raw": "93",
+      "tex": "93",
+      "word": "ninety-three"
+    }
+  }
+}
