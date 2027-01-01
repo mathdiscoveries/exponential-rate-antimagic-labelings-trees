@@ -12,9 +12,9 @@ public import PathsAsymptoticallyMinimizeNumberAntimagicLabelings.TypedGood
 /-!
 # The cost of the typed model of a tree
 
-The exponent of the typed model of a tree is at most `m` times the rate, up to a small multiple of `m`
-(Section 6 of the written proof): `costE - logU` is a sum of the costs of the loads at the integers, and `ent` is a sum over
-the retained vertices of degree two.
+The exponent of the typed model of a tree is at most `m` times the rate, up to a small multiple of `m` (the comparison
+of (6.1) with `G(T)` in Section 8 of the written proof): `costE - logU` is a sum of the costs of the loads at the
+integers, and `ent` is a sum over the retained vertices of degree two.
 -/
 
 @[expose] public section

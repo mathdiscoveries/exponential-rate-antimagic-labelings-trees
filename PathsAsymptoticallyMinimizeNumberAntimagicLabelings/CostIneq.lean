@@ -110,7 +110,8 @@ theorem costFn_shift {p q W g : ℝ} (hg : 0 < g) (hW : 0 ≤ W) (hqp : q ≤ p)
   rw [e1, e2, h7]
   linarith
 
-/-- A sum over the integers `a < k ≤ b` is at most `m` times the integral over `[a / m, b / m]`. -/
+/-- A sum of `c i` over the integers `a ≤ i < b` is at most `m` times the integral of `f` over `[a / m, b / m]`, if
+`c i ≤ f` on the interval `[i / m, (i + 1) / m]` for each of these `i`. -/
 theorem sum_Ico_le_integral {m : ℕ} (hm : 1 ≤ m) {f : ℝ → ℝ} (hf : Continuous f) (c : ℕ → ℝ) {a b : ℕ} (hab : a ≤ b)
     (hc : ∀ i, a ≤ i → i < b → ∀ x ∈ Set.Icc ((i : ℝ) / m) (((i + 1 : ℕ) : ℝ) / m), c i ≤ f x) :
     ∑ i ∈ Finset.Ico a b, c i ≤ m * ∫ x in ((a : ℝ) / m)..((b : ℝ) / m), f x := by

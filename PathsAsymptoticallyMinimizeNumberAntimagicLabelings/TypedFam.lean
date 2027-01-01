@@ -199,7 +199,7 @@ theorem fam_core {C : ℝ} {r n₀ : ℕ} {η : ℝ} (hη : 0 < η) (hη1 : η �
   rw [hG.sum_psi_eq]
   exact hG.test_ge hθ hsη hη.le hRdef hq1 hq2 e7 j (hω (Sum.inr (Sum.inr (Sum.inr j))))
 
-/-- For good types, a lower bound for the number of families of `L` disjoint options whose test sum is at least
+/-- For good types and large `m`, a lower bound for the number of families of `L` disjoint options whose test sum is at least
 `θ |Dn| - eC C r * η * m` for every test. -/
 theorem exists_fam (C : ℝ) (r n₀ : ℕ) (η : ℝ) (hC : 1 ≤ C) (hη : 0 < η) (hη1 : η ≤ 1 / 2) :
     ∃ s : ℝ, 0 < s ∧ ∃ M : ℕ, ∀ m : ℕ, M ≤ m → ∀ {I Q Dn J : Type} [Fintype I] [Fintype Q] [Fintype Dn]

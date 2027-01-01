@@ -171,7 +171,7 @@ theorem antimagicCount_le (hroot : T.degree R.root = 1) (N : ℕ)
 
 end Rooting
 
-/-- `x log (e m / x)` at `h ≤ 2 ℓ` is at most twice its value at `ℓ`. -/
+/-- For `0 < h ≤ m`, `0 < ℓ ≤ m` and `h ≤ 2 ℓ` the value of `x log (e m / x)` at `h` is at most twice its value at `ℓ`. -/
 theorem mul_log_le {m h l : ℝ} (hh : 0 < h) (hhm : h ≤ m) (hl : 0 < l) (hlm : l ≤ m) (hhl : h ≤ 2 * l) :
     h * Real.log (Real.exp 1 * m / h) ≤ 2 * (l * Real.log (Real.exp 1 * m / l)) := by
   have hm : 0 < m := hh.trans_le hhm

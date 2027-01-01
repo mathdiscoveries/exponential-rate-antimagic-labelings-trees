@@ -12,8 +12,10 @@ public import PathsAsymptoticallyMinimizeNumberAntimagicLabelings.RateBound
 /-!
 # The lower bound for trees that are not close to a star
 
-The theorem `main_case` is the first inequality of (A) for trees in which at least a fixed proportion of `m` vertices
-are not leaves. It combines `core` with the two kinds of donors.
+The theorem `main_case` is the first inequality of (A) with an error `δ m`, for large `m` and trees in which at least a
+fixed proportion of `m` vertices are not leaves. The lists have at most `B` elements, the forbidden values are larger
+than `m`, and the number of forbidden values plus the number of vertices with `F v ≠ {0}` is at most `ε₀ m`.
+It combines `core` with the two kinds of donors.
 -/
 
 @[expose] public section

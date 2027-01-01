@@ -67,7 +67,7 @@ theorem sq_le_D {u : ℝ} (h0 : 0 ≤ u) (h1 : u ≤ 1) : u ^ 2 / 2 ≤ D u := b
     simp only [D_zero] at h
     linarith
 
-/-- `D(S p) ≤ S² D(p)` for `S ≤ 1`. -/
+/-- `D(S p) ≤ S² D(p)` for `0 ≤ S ≤ 1` and `0 ≤ p < 1`. -/
 theorem D_mul_le {S p : ℝ} (hS0 : 0 ≤ S) (hS1 : S ≤ 1) (hp0 : 0 ≤ p) (hp1 : p < 1) :
     D (S * p) ≤ S ^ 2 * D p := by
   rcases hS0.eq_or_lt with rfl | hS

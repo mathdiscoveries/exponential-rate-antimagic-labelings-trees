@@ -26,7 +26,7 @@ namespace AntimagicTrees
 open MeasureTheory Filter Topology
 open scoped Classical
 
-/-- The rate is nonnegative when the load is at most one. -/
+/-- The rate of a tree with `m ≥ 1` edges is nonnegative if the tree has at least one and at most `m` leaves. -/
 theorem IsPotential.rate_nonneg {u v : ℝ → ℝ} {M : ℝ} (hp : IsPotential u v M) {m : ℕ} {T : SimpleGraph (Fin (m + 1))}
     (hT : T.IsTree) (hm : 1 ≤ m) (h1 : (numDegree T 1 : ℝ) ≤ m) (h2 : (m : ℝ) + 1 - numDegree T 1 ≤ m) :
     0 ≤ rate (prodDensity u v) T := by

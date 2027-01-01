@@ -12,8 +12,8 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 /-!
 # Good types
 
-With probability at least `1/2` all statistics of the typed model are close to their means at once. This is the
-second half of Lemmas 5.1 and 5.2 of the written proof.
+If `m` is large and there are at most `m ^ n₀` tests, then with probability at least `1/2` all statistics of the typed
+model are close to their means at once (`exists_good`). This is the second half of Lemmas 5.1 and 5.2 of the written proof.
 -/
 
 @[expose] public section
@@ -87,7 +87,8 @@ variable {I Q Dn J : Type*} [Fintype I] [Fintype Q] [Fintype Dn] [Fintype J] {m 
 /-- The logarithm of the base weight divided by the weight. -/
 def g0 (G : TModel I Q Dn J m) (N : ℕ) (q : Q) (X : I → Fin m) : ℝ := -Real.log (G.Φ q X * G.wv N q X)
 
-/-- The mean over the rows of the logarithm of the base weight divided by the weight. -/
+/-- `m⁻¹` times the sum over the rows `q` of `rs N q (g0 N q)`, where `g0` is the logarithm of the base weight divided by
+the weight. -/
 def obj (G : TModel I Q Dn J m) (N : ℕ) (ω : Fin N → Ty) : ℝ := (m : ℝ)⁻¹ * ∑ q, G.rs N q (G.g0 N q) ω
 
 /-- The cost of the sums. -/

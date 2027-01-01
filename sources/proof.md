@@ -4,7 +4,7 @@
 
 **Definitions.** A tree T is finite and simple, with m ≥ 2 edges. For a bijection E(T)→[m]={1,…,m}, s(v) is the sum of the labels at v. The number of bijections with pairwise distinct s(v) is A(T). A leaf has degree 1, a *nonleaf* has degree at least 2, and an edge at a leaf is *pendant*. n_d counts the vertices of degree d, ℓ=n_1, b=Σ_{d≥3}n_d. P_n is the path on n vertices. Logarithms are natural, log 0=−∞ for counts, 0 log 0=0.
 
-D(u)=u+(1−u)log(1−u) on [0,1]. So D(0)=0, D(1)=1, D'(u)=−log(1−u)≥0 for 0≤u<1, with the right derivative at u=0, and D is continuous on [0,1], also at u=1. Hence D is increasing and convex on [0,1], and
+D(u)=u+(1−u)log(1−u) on [0,1]. So D(0)=0, D(1)=1, D'(u)=−log(1−u)≥0 for 0≤u<1, with the right derivative at u=0, and D is continuous on [0,1], also at u=1, since (1−u)log(1−u)→0 as u→1. As D' is nonnegative and increasing on [0,1), D is increasing and convex on [0,1], and
 
     D(u) = Σ_{j≥2} u^j/(j(j−1)).                                       (0.1)
 
@@ -438,7 +438,7 @@ For an integer k let N_k be the number of pairs (e,b), e∈E_3 at v_i, b∈F_i, 
 
 So at least m_1!2^{−r−1} outcomes satisfy (9.1). Call them *inputs*.
 
-*Exchanges.* For i=1,…,p in turn let e_i be a fixed edge in E_1 at v_i, with label z. Choose an edge e∈E_3, with label y, at a vertex v_j∈V_2 that has not been used for this purpose, and exchange the two labels. S_i becomes S_i+y−z, and S_j becomes S_j−y+z. No other nonleaf sum changes, and these edges go to free leaves, so every large value outside the lists of v_i and v_j stays the same. Let X' be the union of X and the lists of all members of V_1 other than v_i,…,v_p, in their state before this exchange. The list of v_j before the exchange is included, for every candidate v_j∈V_2. So X' is one fixed set, the same for all choices of e, and |X'|≤|X|+B(r−1)<s. We require that the new lists of v_i and v_j avoid X' and each other. The excluded choices of e are at most:
+*Exchanges.* For i=1,…,p in turn let e_i be a fixed edge in E_1 at v_i, with label z. Choose an edge e∈E_3, with label y, at a vertex v_j∈V_2 that has not been used for this purpose, and exchange the two labels. S_i becomes S_i+y−z, and S_j becomes S_j−y+z. So each entry of the list S_i+F_i changes by y−z, and each entry of the list S_j+F_j changes by z−y. No other nonleaf sum changes, and these edges go to free leaves, which have no large values, so every large value outside the lists of v_i and v_j stays the same. Let X' be the union of X and the lists of all members of V_1 other than v_i,…,v_p, in their state before this exchange. The list of v_j before the exchange is included, for every candidate v_j∈V_2. So X' is one fixed set, the same for all choices of e, and |X'|≤|X|+B(r−1)<s. We require that the new lists of v_i and v_j avoid X' and each other. The excluded choices of e are at most:
 
 * B|X'| for the list of v_i, as each number in X' and b∈F_i determine y, and y determines e;
 * Σ_{k∈X'}N_{k−z}≤(8B²m|X'|)^{1/2} for the list of v_j, as S_j−y+z+b=k∈X' means that the pair (e,b) is counted by N_{k−z}, by (9.1) and Cauchy–Schwarz; the numbers N_k may be used since v_j has not changed since the input;

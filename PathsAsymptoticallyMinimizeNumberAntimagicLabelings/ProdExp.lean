@@ -19,8 +19,8 @@ public import Mathlib.Tactic.FieldSimp
 # Finite product probability spaces
 
 Finitely many independent random variables with finitely many values, the integration over one of them, and
-McDiarmid's inequality. The random types of the integers and the uniform choice of the labels in Section 5 of
-the written proof are treated with these lemmas.
+McDiarmid's inequality in the form that is needed, for a fixed deviation (`exists_tail`). The random types of the
+integers and the uniform choice of the labels in Section 5 of the written proof are treated with these lemmas.
 -/
 
 @[expose] public section

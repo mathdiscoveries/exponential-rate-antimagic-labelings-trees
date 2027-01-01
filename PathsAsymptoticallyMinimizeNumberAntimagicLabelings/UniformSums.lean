@@ -17,7 +17,7 @@ public import Mathlib.MeasureTheory.Measure.Haar.Unique
 # The densities `g_d` and the constant `κ`
 
 Lemma 2.3 (ii) and (iii) of the written proof: `0 ≤ g_d ≤ 3/4` and `∫ D(g_d) ≤ κ` for `d ≥ 3`, and `κ < 0.395`.
-The file also contains the bound `g_d(s) ≤ s² / 2` on `[0, 1]`, which gives `∫₀¹ g_d ≤ 1/6` in Section 10.
+For `d ≥ 3` the file also contains the bound `g_d(s) ≤ s² / 2` on `[0, 1]`, which gives `∫₀¹ g_d ≤ 1/6` in Section 10.
 -/
 
 @[expose] public section

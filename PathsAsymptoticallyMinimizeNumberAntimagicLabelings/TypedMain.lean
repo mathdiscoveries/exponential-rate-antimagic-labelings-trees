@@ -11,9 +11,12 @@ public import PathsAsymptoticallyMinimizeNumberAntimagicLabelings.RiemannSums
 /-!
 # The number of initial labelings
 
-The count (6.2) of the written proof for the typed model: for a suitable set `Qs` of rows, which contains almost
-all places, there are at least `m! exp (- costE - ent + logU - δ m)` bijections that are valid in these rows for
-some types and pass every test with many donors.
+The count (6.2) of the written proof for the typed model. Let `G.Ok N C θ r` with `θ ≤ 1`, let there be at most `m ^ n₀`
+tests, and for every place `c` let the probability that an integer from `1` to `m` has a type accepted by the label at
+`c` be the same for all these integers. For every `δ > 0` and every `m` that is large in terms of `C`, `r`, `n₀` and `δ`
+there is a set `Qs` of rows that contains all but at most `δ m` places, such that at least
+`m! exp (- costE - ent + logU - δ m)` bijections are valid in these rows for some types and pass every test with at
+least `θ |Dn| - δ m` donors. For small `m` the bound can fail.
 -/
 
 @[expose] public section

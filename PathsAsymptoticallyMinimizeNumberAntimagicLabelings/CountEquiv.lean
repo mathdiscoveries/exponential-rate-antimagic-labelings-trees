@@ -16,8 +16,8 @@ public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 /-!
 # Counting bijections with prescribed values
 
-If the values of a bijection at some places are prescribed, the rest can be filled in `(n - j)!` ways. All the
-counts of labelings below use this.
+If distinct values of a bijection between sets of `n` elements are prescribed at `j` places, the rest can be filled in
+`(n - j)!` ways. The counts in `SpiderCount`, `ArrayBound` and `TypedCount` use this.
 -/
 
 @[expose] public section

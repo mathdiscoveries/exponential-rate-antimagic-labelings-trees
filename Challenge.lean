@@ -28,7 +28,8 @@ uniform marginals whose coordinate sum has density at most one. The results, for
 * on the exponential scale no tree has fewer antimagic labelings than the path, and a sequence of trees has the
   rate of the path if and only if the number of leaves is `o(m)`;
 * the lower bound holds in the sharper form `-m G(T) - o(m)`, also when sparse lists of offsets are added to the
-  vertex sums and sparse sets of values are forbidden;
+  vertex sums and sparse sets of values are forbidden, if for fixed `B` and `C` every list contains `0` and has at
+  most `B` elements, and the nonzero offsets and the forbidden values lie in `[m + 1, C m]`;
 * the trees `B_{m,k}` show that a vertex of degree two can cost more than `γ`.
 
 This file states the results. Its proofs are placeholders.

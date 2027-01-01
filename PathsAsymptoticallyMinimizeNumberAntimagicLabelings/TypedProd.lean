@@ -122,7 +122,7 @@ theorem pE_pW {pr : ℕ → Ty → ℝ} (hpr : ∀ k, ∑ t, pr k t = 1) (P : Fi
     rw [sum_ty]
     simp [prAt, (Finset.mem_filter.1 hp).2]
 
-/-- The product of functions with values in `[0, C]`. -/
+/-- The product of nonnegative functions is nonnegative. -/
 theorem pW_nonneg {P : Finset (Finset I × ℕ)} {h : Finset I × ℕ → Ty → ℝ} (h0 : ∀ p ∈ P, ∀ t, 0 ≤ h p t)
     (X : I → Fin m) (ω : Fin N → Ty) : 0 ≤ pW P h X ω := Finset.prod_nonneg fun p hp => h0 p hp _
 

@@ -235,7 +235,8 @@ theorem entropy_eq : entropy (prodDensity u v) =
   simp only [intervalIntegral.integral_of_le zero_le_one, ← integral_Icc_eq_integral_Ioc]
   rfl
 
-/-- The entropy of the matrix is at most the entropy of the density up to an error. -/
+/-- For large `m` the entropy of the matrix, as a mean over its entries, is at most the entropy of the density up to an
+error. -/
 theorem grid_entropy {η : ℝ} (hη : 0 < η) : ∃ m₀ : ℕ, ∀ m : ℕ, m₀ ≤ m → 1 ≤ m →
     (∑ i : Fin m, ∑ j : Fin m, grid u v m i j * Real.log (grid u v m i j)) ≤
       (m : ℝ) ^ 2 * (entropy (prodDensity u v) + η) := by

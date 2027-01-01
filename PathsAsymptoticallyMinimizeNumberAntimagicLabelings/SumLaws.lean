@@ -14,7 +14,7 @@ public import PathsAsymptoticallyMinimizeNumberAntimagicLabelings.Forms
 
 For labels with the grid density of the minimizer, and for independent uniform labels, `m` times the probability of
 the value `k` of the sum is at most the limit density at the points of the interval `[(k-1)/m, k/m]` up to a small
-error (Section 4 of the written proof). Only the upper bound is needed.
+error, if `m` is large (Section 4 of the written proof). Only the upper bound is needed.
 -/
 
 @[expose] public section
@@ -109,7 +109,7 @@ theorem sumDensity_eq_zero {s : ℝ} (hs : s ∉ Set.Icc (0 : ℝ) 2) : sumDensi
   refine integral_eq_zero_of_ae (Eventually.of_forall fun x => prodDensity_of_notMem fun h' => hs ?_)
   exact ⟨by linarith [h'.1.1, h'.2.1], by linarith [h'.1.2, h'.2.2]⟩
 
-/-- The law of the sum of two labels with the grid density. -/
+/-- An upper bound, for large `m`, for the law of the sum of two labels with the grid density. -/
 theorem grid_sum_le {η : ℝ} (hη : 0 < η) : ∃ m₀ : ℕ, ∀ m : ℕ, m₀ ≤ m → 1 ≤ m → ∀ k : ℕ,
     ∀ s ∈ Set.Icc (((k : ℝ) - 1) / m) ((k : ℝ) / m),
       (m : ℝ)⁻¹ * ∑ i : Fin m, ∑ j : Fin m, (if (i : ℕ) + 1 + ((j : ℕ) + 1) = k then grid u v m i j else 0) ≤
@@ -206,7 +206,7 @@ theorem uE_val_succ (hm : 1 ≤ m) {S : Finset I} {c : I} (hc : c ∈ S) (k : �
   · simp only [h2, ite_true]
   · simp only [h2, ite_false]; exact uE_const hm 0
 
-/-- The law of the sum of `d` independent uniform labels. -/
+/-- An upper bound, for large `m`, for the law of the sum of `d + 1` independent uniform labels. -/
 theorem uniform_sum_le (d : ℕ) {η : ℝ} (hη : 0 < η) : ∃ m₀ : ℕ, ∀ m : ℕ, m₀ ≤ m → 1 ≤ m →
     ∀ {I : Type} [Fintype I] (S : Finset I), S.card = d + 1 → ∀ k : ℕ,
     ∀ s ∈ Set.Icc (((k : ℝ) - 1) / m) ((k : ℝ) / m),

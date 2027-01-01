@@ -11,7 +11,9 @@ public import Mathlib.Analysis.Complex.ExponentialBounds
 /-!
 # The lower bound for trees with few vertices other than leaves
 
-The theorem `near_star` of this file is the lower bound (A) for trees in which at most `η m` vertices are not leaves.
+The theorem `near_star` of this file gives `log (N / m!) ≥ -δ m`, which is enough for (A), for large `m`, trees in
+which at most `η m` vertices are not leaves, and lists `F` and sets `Z` that satisfy `IsSparseData B C η F Z`. Here `η`
+and the bound for `m` depend on `B`, `C` and `δ`.
 Section 9 of the written proof treats these trees by labeling the edges in a suitable order, followed by exchanges.
 Here exchanges of labels alone are used.
 -/
@@ -195,8 +197,9 @@ theorem near_star_count {T : SimpleGraph (Fin (m + 1))} (hT : T.IsTree) (hm : 2 
         rw [← mul_assoc, pow_mul, ← mul_pow]; norm_num
     _ ≤ _ := Nat.mul_le_mul_left _ hend
 
-/-- **Trees with few vertices other than leaves.** For every `δ > 0` there is `η > 0` such that
-`log (N / m!) ≥ -δ m` if at most `η m` vertices are not leaves and the data are sparse with `ε = η`. -/
+/-- **Trees with few vertices other than leaves.** For every `δ > 0` there are `η > 0` and `M`, which
+depend on `B`, `C` and `δ`, such that `N > 0` and `log (N / m!) ≥ -δ m` for every tree with `m ≥ M` edges, if at most
+`η m` vertices are not leaves and the lists `F` and the set `Z` satisfy `IsSparseData B C η F Z`. -/
 theorem near_star {B : ℕ} (hB : 1 ≤ B) {C δ : ℝ} (hC : 1 < C) (hδ : 0 < δ) :
     ∃ η : ℝ, 0 < η ∧ ∃ M : ℕ, ∀ m : ℕ, M ≤ m → ∀ T : SimpleGraph (Fin (m + 1)), T.IsTree →
       ∀ (F : Fin (m + 1) → Finset ℕ) (Z : Finset ℕ), IsSparseData B C η F Z →
