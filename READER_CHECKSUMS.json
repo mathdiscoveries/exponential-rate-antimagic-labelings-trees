@@ -1279,9 +1279,9 @@
     },
     {
       "path": "sources/litsearch.md",
-      "source_sha256": "c45e1f295becaa6226a6e6824faa84b0a9c37a176aa6c13a867ffc1fc633892e",
+      "source_sha256": "c468874fa458a466bf7e02bde600f77f018c930ea149a7a4dd6cfad892c1a8f0",
       "source_lines": 62,
-      "reader_sha256": "0684dcd122320a3acfa78116bd31c5b71ed7d6599d4c157f04159fd6d78a015f",
+      "reader_sha256": "18889e11eb8fcace0ce893f27192bc5bf50d80fe5e9fd14d9c95b6896b21b5e0",
       "reader_lines": 64,
       "summary": "standalone reader metadata export"
     }
