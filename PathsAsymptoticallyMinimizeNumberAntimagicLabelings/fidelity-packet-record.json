@@ -1,0 +1,297 @@
+{
+  "inputs_sha256": {
+    "Challenge.lean": "d6a9906d8a75dade572c2582660d2f33ad7f191fd62e400bd4f094431fe2b8f8",
+    "lake-manifest.json": "3d44303941678c18c4614c8cf92f42a12914954855e1853176cf6713fe0f554c",
+    "lakefile.toml": "c9a61d5a709f3f9a2033ea0d042b2c5e38792aff0bab14cb19438546bb430a33",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "kind": "fidelity-packet-record",
+  "open_problems": [],
+  "packet_file_sha256": "d63ccb375181f63f407f52cab3d92189162390d3f1ede7d13c5a4f0f2c1d589d",
+  "rec": {
+    "footguns": [
+      {
+        "declaration": "AntimagicTrees.Admissible.mk",
+        "details": [
+          "MeasureTheory.integral",
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "AntimagicTrees.Admissible.rec",
+        "details": [
+          "MeasureTheory.integral",
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "AntimagicTrees.D",
+        "details": [
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "AntimagicTrees.Phi",
+        "details": [
+          "intervalIntegral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "AntimagicTrees.antimagicCount",
+        "details": [
+          "Nat.card"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "AntimagicTrees.antimagic_tree_rate",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "AntimagicTrees.antimagic_tree_rate",
+        "details": [
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "AntimagicTrees.constants_bounds",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "AntimagicTrees.entropy",
+        "details": [
+          "MeasureTheory.integral",
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "AntimagicTrees.gamma",
+        "details": [
+          "InfSet.sInf"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "AntimagicTrees.goodCount",
+        "details": [
+          "Nat.card"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "AntimagicTrees.kappa",
+        "details": [
+          "intervalIntegral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "AntimagicTrees.linearBound",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "AntimagicTrees.load",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "AntimagicTrees.no_degree_bound",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "AntimagicTrees.no_degree_bound",
+        "details": [
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "AntimagicTrees.path_rate",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "AntimagicTrees.path_rate",
+        "details": [
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "AntimagicTrees.paths_minimize",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "AntimagicTrees.paths_minimize",
+        "details": [
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "AntimagicTrees.rate",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "AntimagicTrees.rate",
+        "details": [
+          "MeasureTheory.integral",
+          "intervalIntegral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "AntimagicTrees.rate_iff_leaves",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "AntimagicTrees.rate_iff_leaves",
+        "details": [
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "AntimagicTrees.spider",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "AntimagicTrees.spider_count",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "AntimagicTrees.spider_count",
+        "details": [
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "AntimagicTrees.spider_spec",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "AntimagicTrees.sumDensity",
+        "details": [
+          "MeasureTheory.integral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "AntimagicTrees.tree_count_bounds",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "AntimagicTrees.tree_count_bounds",
+        "details": [
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "AntimagicTrees.uniform_lower_bound",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "AntimagicTrees.uniform_lower_bound",
+        "details": [
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      }
+    ],
+    "nonvacuity": {
+      "AntimagicTrees.antimagic_tree_rate": "True",
+      "AntimagicTrees.constants_bounds": "True",
+      "AntimagicTrees.minimizer_exists_unique": "True",
+      "AntimagicTrees.no_degree_bound": "True",
+      "AntimagicTrees.path_rate": "∃ (δ : ℝ) (_ : 0 < δ), True",
+      "AntimagicTrees.paths_minimize": "∃ (δ : ℝ) (_ : 0 < δ), True",
+      "AntimagicTrees.rate_iff_leaves": "∃ (μ : ℕ → ℕ) (T : (i : ℕ) → SimpleGraph (Fin (μ i + 1))) (_ : ∀ (i : ℕ), (T i).IsTree), True",
+      "AntimagicTrees.sparsity_needed": "∃ (m : ℕ), True",
+      "AntimagicTrees.spider_count": "∃ (m : ℕ) (k : ℕ) (_ : 100 ≤ m) (_ : 1 ≤ k) (_ : ↑k ≤ ↑m / 10), True",
+      "AntimagicTrees.spider_spec": "∃ (m : ℕ) (k : ℕ) (_ : 2 * k ≤ m), True",
+      "AntimagicTrees.tree_count_bounds": "True",
+      "AntimagicTrees.uniformSum_law": "∃ (d : ℕ) (_ : 1 ≤ d), True",
+      "AntimagicTrees.uniform_lower_bound": "∃ (f : ℝ → ℝ → ℝ) (_ : AntimagicTrees.IsSymmetricMinimizer f) (B : ℕ) (_ : 1 ≤ B) (C : ℝ) (_ : 1 < C) (ε : ℕ → ℝ) (_ : Filter.Tendsto ε Filter.atTop (nhds 0)) (δ : ℝ) (_ : 0 < δ), True"
+    },
+    "spec_module": "Challenge",
+    "statement_sha256": {
+      "AntimagicTrees.antimagic_tree_rate": "11c7dfb05556bf63f00a04a80cb2771db6cefbef6d66a899a9c9bb7d7a5d03f9",
+      "AntimagicTrees.constants_bounds": "275ded09db537737f231136e7df08ee9e57a2581e724eb70ac7ffbb11c58cc94",
+      "AntimagicTrees.minimizer_exists_unique": "29d3bd84e34ee320473a6f85909158bbd71622b6a07f889c84204b92c770bfeb",
+      "AntimagicTrees.no_degree_bound": "555aeff5083f6f7bf8b88eca6d244320b1d6f39b618a6c1be691a530eaecfab4",
+      "AntimagicTrees.path_rate": "148175179077b8712a87fa2f83b2e987b8aa2867e85d7fa816b07f466aeda715",
+      "AntimagicTrees.paths_minimize": "93f97a1e0e3cf08b9084dcd02322aeac9aa07b87fe8234a814a03965d571af40",
+      "AntimagicTrees.rate_iff_leaves": "7fffb96c0e9bc7746ced0db762152cfeedd0cf1dee310cc01b8ada5d82c53d6b",
+      "AntimagicTrees.sparsity_needed": "1ddee19c866e3fc802e34a415268eba945e1b9bcf0f1f828748551790e9f5103",
+      "AntimagicTrees.spider_count": "9a280ddd17483e401bd432ed9f93af4e14cbd228daa5b95eedfbf39f44862733",
+      "AntimagicTrees.spider_spec": "11905991d792b8be0f98166f18545de41eb4578bf877dae8f7cc46ba552682d3",
+      "AntimagicTrees.tree_count_bounds": "7e8be4524e23dd35ee8633c83df82011b720496082d432a21e5b0133cd5eb91c",
+      "AntimagicTrees.uniformSum_law": "3e174380610b1c7ff537ced650454191a3e46cda3c2c237e19f5ff4e9587bf9d",
+      "AntimagicTrees.uniform_lower_bound": "95befe97e4913532be4e2344d6899802c0fdbf727bc743b609a9663088225958"
+    },
+    "status": "PASS"
+  },
+  "spec_file": "Challenge.lean",
+  "status": "PASS",
+  "target": "PathsAsymptoticallyMinimizeNumberAntimagicLabelings"
+}

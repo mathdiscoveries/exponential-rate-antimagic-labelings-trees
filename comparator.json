@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "AntimagicTrees.antimagic_tree_rate",
+    "AntimagicTrees.constants_bounds",
+    "AntimagicTrees.minimizer_exists_unique",
+    "AntimagicTrees.uniform_lower_bound",
+    "AntimagicTrees.tree_count_bounds",
+    "AntimagicTrees.path_rate",
+    "AntimagicTrees.paths_minimize",
+    "AntimagicTrees.rate_iff_leaves",
+    "AntimagicTrees.spider_count",
+    "AntimagicTrees.no_degree_bound",
+    "AntimagicTrees.sparsity_needed",
+    "AntimagicTrees.uniformSum_law",
+    "AntimagicTrees.spider_spec"
+  ],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "enable_nanoda": false
+}

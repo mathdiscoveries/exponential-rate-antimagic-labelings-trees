@@ -1,0 +1,135 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "title": "Exponential rate of antimagic labelings of trees",
+  "description": "Lean 4 proofs of thirteen theorems on antimagic labelings of trees. Label the m edges of a tree with 1, ..., m. It is antimagic if the label sums at the vertices are all different. A(T) is the number of antimagic labelings of T. For the path with m edges, log(A/m!) = -γm + o(m), where γ is the value of an explicit variational problem and 0.4018 < γ ≤ 1/2. Uniformly over all trees with m edges, log(A(T)/m!) ≥ -γm - o(m), so on the exponential scale no tree has fewer antimagic labelings than the path. A sequence of trees has the rate of the path exactly if the number of leaves is o(m). A stronger lower bound allows a few offsets and forbidden values of the sums. For a star in which k edges are subdivided, log(A/m!) is within 40k²/m of -k log 2 if m ≥ 100 and 1 ≤ k ≤ m/10. No theorem assumes an external hypothesis. Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "theorem proving",
+    "antimagic labeling",
+    "trees",
+    "paths",
+    "asymptotic enumeration",
+    "entropy method",
+    "random greedy algorithm",
+    "variational problem",
+    "math.CO",
+    "math.PR",
+    "MSC 2020: 05C78",
+    "MSC 2020: 05A16",
+    "MSC 2020: 05C05",
+    "MSC 2020: 60C05"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://doi.org/10.5281/zenodo.25856622",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://mathdiscoveries.org/results/exponential-rate-antimagic-labelings-trees",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://hexagonmath.org/abs/2612.04283v2",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://certxiv.org/pdf/certxiv:2612.00063v1.pdf",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://certxiv.org/pdf/certxiv:2612.00062v1.pdf",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2107.13460",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1705.05225",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2612.27761",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2112.13582",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2405.05375",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1511.04154",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1510.05987",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2109.08083",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/math/0309330",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://api.zbmath.org/v1/document/6537750",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/j.aim.2023.109127",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1017/CBO9781107359949.008",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1212.5796",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.13020/pnrb-cm94",
+      "relation": "references",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "https://hexagonmath.org/abs/2612.03432v3",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    }
+  ],
+  "notes": "Written by AI systems. The human author curates the release and has not refereed the proof. No human mathematician has yet refereed the proof."
+}

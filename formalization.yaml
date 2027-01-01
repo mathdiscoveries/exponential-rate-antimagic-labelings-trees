@@ -1,0 +1,276 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Exponential rate of antimagic labelings of trees"
+  description: "Lean 4 proofs of thirteen theorems on antimagic labelings of trees. Label the m edges of a tree with 1, ..., m. It is antimagic if the label sums at the vertices are all different. A(T) is the number of antimagic labelings of T. For the path with m edges, log(A/m!) = -γm + o(m), where γ is the value of an explicit variational problem and 0.4018 < γ ≤ 1/2. Uniformly over all trees with m edges, log(A(T)/m!) ≥ -γm - o(m), so on the exponential scale no tree has fewer antimagic labelings than the path. A sequence of trees has the rate of the path exactly if the number of leaves is o(m). A stronger lower bound allows a few offsets and forbidden values of the sums. For a star in which k edges are subdivided, log(A/m!) is within 40k²/m of -k log 2 if m ≥ 100 and 1 ≤ k ≤ m/10. No theorem assumes an external hypothesis. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/exponential-rate-antimagic-labelings-trees"
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.CO", "math.PR"]
+  msc2020: ["05C78", "05A16", "05C05", "60C05"]
+
+sources:
+  - title: "Exponential rate of antimagic labelings of trees"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://doi.org/10.5281/zenodo.25856622"
+    type: paper
+    location: "https://doi.org/10.5281/zenodo.25856622"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "The thirteen compared theorems cover the twelve numbered statements of the introduction of the paper and their summary: the bounds for γ and κ, the minimizer, parts (A), (B) and (C), and the need for the sparsity condition in (A). uniformSum_law and spider_spec confirm two definitions. Ten further numbered lemmas and propositions of the paper have written proofs and no separate comparison, and the numerical section is not compared. Companion page: https://mathdiscoveries.org/results/exponential-rate-antimagic-labelings-trees."
+  - title: "Counting Antimagic Labelings of Large Connected Graphs"
+    authors:
+      - "Mingchang Liu"
+    id: "https://hexagonmath.org/abs/2612.04283v2"
+    type: paper
+    location: "hexagon:2612.04283v2, Theorem 1, Section 1 and Section 10"
+    relationship: adapts
+    author_endorsement: not-contacted
+    note: "path_rate extends the statement of Theorem 1 for paths, A(P_n)/(n-1)! = exp(-Θ(n)), to an exact exponential rate. Section 10 asks for a constant γ with this rate for paths and the matching lower bound for all trees. path_rate and paths_minimize answer this. Section 1 has the star and the star with one subdivided edge, and spider_count extends the second to k subdivided edges, for m ≥ 100 and 1 ≤ k ≤ m/10. The proofs use another argument."
+  - title: "The exponential growth rate of semi-queens on an ordinary board"
+    authors:
+      - "Jacob Oakwood"
+    id: "https://certxiv.org/pdf/certxiv:2612.00063v1.pdf"
+    type: paper
+    location: "certxiv:2612.00063v1, Theorem 1"
+    relationship: adapts
+    author_endorsement: not-contacted
+    note: "Theorem 1 gives the exponential rate of the permutations with distinct differences by the same variational problem, with the value -γ. The upper bound in path_rate would also follow from it, by closing the path with the label 0. The proof here does not use it. The limit for permutations is not a theorem of this library."
+  - title: "The exponential growth rate of OEIS A322859"
+    authors:
+      - "Jacob Oakwood"
+    id: "https://certxiv.org/pdf/certxiv:2612.00062v1.pdf"
+    type: paper
+    location: "certxiv:2612.00062v1, Lemma 5.1"
+    relationship: adapts
+    author_endorsement: not-contacted
+    note: "Lemma 5.1 bounds a weighted count from below by a random greedy process, also with labels of total weight below 1. greedy_count proves a bound of this form for options with a bounded number of resources, by another argument."
+  - title: "The number of n-queens configurations"
+    authors:
+      - "Michael Simkin"
+    id: "https://doi.org/10.1016/j.aim.2023.109127"
+    type: paper
+    location: "arXiv:2107.13460v3, Theorem 1.1"
+    relationship: adapts
+    author_endorsement: not-contacted
+    note: "Also arXiv:2107.13460. The scheme of the proof is that of this paper: an entropy problem for a limit density, an entropy bound for the upper bound and a weighted random process for the lower bound. Here it is carried over to labelings of trees. The theorem on queens is not proved here."
+  - title: "New bounds on the number of n-queens configurations"
+    authors:
+      - "Zur Luria"
+    id: "https://arxiv.org/abs/1705.05225"
+    type: paper
+    location: "arXiv:1705.05225v2, Theorem 3.1"
+    relationship: adapts
+    author_endorsement: not-contacted
+    note: "Theorem 3.1 bounds a number of perfect matchings by the entropy in a random order. The upper bound in tree_count_bounds uses this method for weighted arrays, and entropy_bound proves the step as a counting inequality."
+  - title: "On the method of bounded differences"
+    authors:
+      - "Colin McDiarmid"
+    id: "https://doi.org/10.1017/CBO9781107359949.008"
+    type: paper
+    location: "The inequality for functions with bounded differences"
+    relationship: adapts
+    author_endorsement: not-contacted
+    note: "The written proof uses McDiarmid's inequality twice: for the degrees and the other statistics in Lemma 5.1 and for the tests of the donor edges in Lemma 5.2. The survey was not read. The inequality is used as quoted in Warnke, Theorem 1. Lean does not assume it. exists_tail in ProdExp.lean proves the form that is needed: for a fixed deviation t > 0, at most Km independent variables with finitely many values, and differences at most C/m, a deviation of at least t has probability at most 2 exp(-cm), with c > 0 depending on K, C and t."
+  - title: "On the method of typical bounded differences"
+    authors:
+      - "Lutz Warnke"
+    id: "https://arxiv.org/abs/1212.5796"
+    type: paper
+    location: "arXiv:1212.5796v1, Theorem 1 (p. 2)"
+    relationship: adapts
+    author_endorsement: not-contacted
+    note: "Also doi:10.1017/S0963548315000103. Theorem 1 quotes McDiarmid's inequality from his survey of 1989, for deviations above the mean. The same bound for -f gives the other side. The written proof uses the inequality with a weaker constant in the exponent, and exists_tail proves the form that is needed. The results of this paper on typical differences are not used."
+  - title: "Proof of the Antimagic Labeling Conjecture for Graphs and Digraphs of Large Order"
+    authors:
+      - "Yuping Gao"
+      - "Songling Shan"
+    id: "https://arxiv.org/abs/2612.27761"
+    type: paper
+    location: "arXiv:2612.27761v1, Theorem 1.4"
+    relationship: independently-proves
+    author_endorsement: not-contacted
+    note: "Theorem 1.4: every connected graph with at least 10^795 vertices is antimagic. For trees with sufficiently many edges paths_minimize proves this by another argument, without an explicit bound for the number of edges. Other graphs are not treated here."
+  - title: "Graph Puzzles VI.1-preview: Edge-graceful and antimagic labellings of large trees"
+    authors:
+      - "Nikolay Ulyanov"
+    id: "https://hexagonmath.org/abs/2612.03432v3"
+    type: paper
+    location: "hexagon:2612.03432v3, Theorem 1.2"
+    relationship: independently-proves
+    author_endorsement: not-contacted
+    note: "Theorem 1.2: every tree with at least 10^28 + 1 vertices is antimagic. For trees with sufficiently many edges paths_minimize proves this by another argument, without an explicit bound."
+  - title: "Antimagic Labelings for Trees of Order 3 to 25"
+    authors:
+      - "Luke Branson"
+      - "Andrew M. Sutton"
+    id: "https://doi.org/10.13020/pnrb-cm94"
+    type: other
+    location: "Description of the data set"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "A data set with an antimagic labeling of every tree with 3 to 25 vertices. Only its description was read."
+  - title: "On k-Shifted Antimagic Spider Forests"
+    authors:
+      - "Fei-Huang Chang"
+      - "Wei-Tian Li"
+      - "Daphne Der-Fen Liu"
+      - "Zhishi Pan"
+    id: "https://arxiv.org/abs/2112.13582"
+    type: paper
+    location: "arXiv:2112.13582v1, Theorem 3"
+    relationship: independently-proves
+    author_endorsement: not-contacted
+    note: "Also doi:10.1016/j.dam.2024.07.036. Theorem 3 contains the case that a spider with legs of length one or of even length is antimagic. spider_count proves this for the trees B_{m,k} with m ≥ 100 and 1 ≤ k ≤ m/10, by counting."
+  - title: "Spiders are antimagic"
+    authors:
+      - "Jen-Ling Shang"
+    id: "Zbl 1349.05303"
+    type: paper
+    location: "https://api.zbmath.org/v1/document/6537750"
+    relationship: independently-proves
+    author_endorsement: not-contacted
+    note: "Ars Combinatoria 118 (2015), 367-372. According to its summary in zbMATH the paper proves that all spiders are antimagic. Only the summary was read. spider_count proves this for the trees B_{m,k} with m ≥ 100 and 1 ≤ k ≤ m/10, by counting."
+  - title: "Antimagic and product antimagic graphs with pendant edges"
+    authors:
+      - "Mercè Mora"
+      - "Joaquín Tey"
+    id: "https://arxiv.org/abs/2405.05375"
+    type: paper
+    location: "arXiv:2405.05375v1, Abstract, Proposition 2.8 and Theorem 3.1"
+    relationship: independently-proves
+    author_endorsement: not-contacted
+    note: "By Proposition 2.8 a connected graph with at least three edges is antimagic if every vertex of degree at least two has a neighbour of degree one. By Theorem 3.1 it is enough that every vertex of degree at least three has one. The trees B_{m,k} with m ≥ 100 and 1 ≤ k ≤ m/10 are such graphs, and spider_count proves the statement for them by counting."
+  - title: "Partially Magic Labelings and the Antimagic Graph Conjecture"
+    authors:
+      - "Matthias Beck"
+      - "Maryam Farahmand"
+    id: "https://arxiv.org/abs/1511.04154"
+    type: paper
+    location: "arXiv:1511.04154v1, Theorem 3"
+    relationship: independently-proves
+    author_endorsement: not-contacted
+    note: "Séminaire Lotharingien de Combinatoire 78B (2017), Article 86. By Theorem 3 a bipartite graph without isolated vertices and components K_2 has a labeling with distinct sums if labels may be repeated. For trees with sufficiently many edges this follows from paths_minimize, where no label is repeated."
+  - title: "Additive triples of bijections, or the toroidal semiqueens problem"
+    authors:
+      - "Sean Eberhard"
+      - "Freddie Manners"
+      - "Rudi Mrazović"
+    id: "https://arxiv.org/abs/1510.05987"
+    type: paper
+    location: "arXiv:1510.05987v3, Theorem 1.2"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Also doi:10.4171/JEMS/841. Counts the permutations for which the sums are distinct modulo n, for odd n. Labels of trees have sums in the integers."
+  - title: "The n-queens problem"
+    authors:
+      - "Candida Bowtell"
+      - "Peter Keevash"
+    id: "https://arxiv.org/abs/2109.08083"
+    type: paper
+    location: "arXiv:2109.08083v1, Theorems 1.2 and 1.3"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Counts placements of queens on the toroidal board and bounds their number on the usual board from below. A neighbouring counting problem."
+  - title: "Inside-out polytopes"
+    authors:
+      - "Matthias Beck"
+      - "Thomas Zaslavsky"
+    id: "https://arxiv.org/abs/math/0309330"
+    type: paper
+    location: "arXiv:math/0309330v4, Theorem 7.1"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Advances in Mathematics 205 (2006), 134-162. For a fixed graph, the number of antimagic labelings with labels from a growing interval is a quasi-polynomial. Here the labels are 1, ..., m and the tree grows."
+  - title: "A Deletion Identity for Antimagic Labelings of Regular Graphs, Counts for Small Trees, and a Lean Check of Trees Grafted on S(6k, 2, 2)"
+    authors:
+      - "Tyler B. Hughes"
+    id: "mathdisc:hartsfield-ringel-antimagic"
+    type: paper
+    location: "https://mathdiscoveries.org/results/exponential-rate-antimagic-labelings-trees"
+    relationship: background
+    author_endorsement: participated
+    note: "An earlier result of ours. The id names it, and the location is the companion paper, which gives the context. Among the trees with n vertices, 4 ≤ n ≤ 10, only the path has the smallest number of antimagic labelings. It asks whether this holds for every n. That question for a single tree is not answered here, and nothing from the earlier work is used."
+  - title: "Pearls in Graph Theory"
+    authors:
+      - "Nora Hartsfield"
+      - "Gerhard Ringel"
+    id: "Academic Press, 1990"
+    type: book
+    location: "The conjecture on antimagic graphs"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "The book poses the conjecture that every connected graph other than K_2 is antimagic. It was not read; the papers above quote the conjecture."
+
+related_formalizations:
+  - title: "A322859-growth-rate"
+    id: "https://github.com/JakeSmithDev/A322859-growth-rate/tree/v1.3.0"
+    relationship: independent
+    note: "Lean proofs by Jacob Oakwood of the two limits for permutations with distinct differences and for OEIS A322859 (doi:10.5281/zenodo.25127994). The first has the same variational problem as γ. Nothing from it is used here."
+  - title: "HartsfieldAntimagic"
+    id: "mathdisc:hartsfield-ringel-antimagic"
+    relationship: independent
+    note: "The Lean package of our earlier work on antimagic labelings. Nothing from it is used here."
+
+status:
+  scope: "All thirteen compared statements are proved without an external hypothesis. The thirteen placeholders in Challenge.lean are separate from the proved library."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI systems"
+      tool_setup: "Lean v4.35.0 with Mathlib v4.35.0 on a cloud build machine"
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "cloud build machine"
+      prompting_notes: "Statement and tests of the definitions first, followed by the proofs."
+  spend_usd: "not tracked"
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "A tree with m edges has the vertices 0, ..., m, and offsets and forbidden values are natural numbers. An error o(m) is written with δ > 0 and a threshold M for the number m of edges. Lower bounds also state that the count is positive, because the logarithm of 0 is 0 in Lean. Admissible densities have an integrable f log f, which changes neither the infimum nor the minimizers. spider_count gives the constants 100 and 40 explicitly."
+
+review:
+  status: unchecked
+  reviewers: []
+
+alignment:
+  namespace: "AntimagicTrees"
+  theorems:
+    - name: "antimagic_tree_rate"
+      informal: "The whole theorem: the constants, a symmetric minimizer with the value γ, and parts (A), (B) and (C), including γ ≤ 1/2 < log 2 and the failure of the bound -γ n_2 - κ b - o(m)."
+    - name: "constants_bounds"
+      informal: "0.4018 < γ ≤ 1/2 and κ < 0.395."
+    - name: "minimizer_exists_unique"
+      informal: "γ is attained by an admissible density with both symmetries, and every admissible density with the value γ agrees with it almost everywhere."
+    - name: "uniform_lower_bound"
+      informal: "Part (A). For fixed B ≥ 1, C > 1 and ε_m → 0, uniformly over the trees with m edges and all lists F and sets Z with IsSparseData B C (ε m) F Z: N > 0, log(N/m!) ≥ -m G(T) - o(m) and log(N/m!) ≥ -γm + ℓ/20 + (γ - κ)b - o(m)."
+    - name: "tree_count_bounds"
+      informal: "Part (B). There is an absolute constant C₀ with A(T) > 0 and -γm + ℓ/20 + (γ - κ)b - o(m) ≤ log(A(T)/m!) ≤ -γm + C₀ ℓ log(em/ℓ) + o(m), uniformly over the trees with m edges."
+    - name: "path_rate"
+      informal: "Part (B). log(A(P_{m+1})/m!) = -γm + o(m) for the path with m edges."
+    - name: "paths_minimize"
+      informal: "Part (B). Uniformly over the trees with m edges, A(T) > 0, log(A(T)/m!) ≥ -γm - o(m) and log(A(T)/m!) ≥ log(A(P_{m+1})/m!) - o(m)."
+    - name: "rate_iff_leaves"
+      informal: "Part (B). For every sequence of trees, log(A(T)/m!) = -γm + o(m) if and only if the number of leaves is o(m)."
+    - name: "spider_count"
+      informal: "Part (C). |log(A(B_{m,k})/m!) + k log 2| ≤ 40 k²/m for m ≥ 100 and 1 ≤ k ≤ m/10, and the count is positive."
+    - name: "no_degree_bound"
+      informal: "Part (C). γ ≤ 1/2 < log 2, and there is δ > 0 such that for every large m some tree with m edges has A(T) > 0 and log(A(T)/m!) < -γ n_2 - κ b - δm."
+    - name: "sparsity_needed"
+      informal: "For the path with m edges, the lists {0, m+1} at all vertices and Z = {m+1}, the count N is 0."
+    - name: "uniformSum_law"
+      informal: "For d ≥ 1, uniformSum d is nonnegative, is zero at every point outside [0,d], and is the density of the sum of d independent uniform variables on [0,1]."
+    - name: "spider_spec"
+      informal: "For 2k ≤ m, spider m k is the tree B_{m,k}: a hub with m - 2k leaves and k legs of length two."

@@ -1,0 +1,742 @@
+{
+  "definitions": [
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "measurable",
+              "type": "Measurable (Function.uncurry f)"
+            },
+            {
+              "binder": "explicit",
+              "name": "nonneg",
+              "type": "∀ (x y : ℝ), 0 ≤ f x y"
+            },
+            {
+              "binder": "explicit",
+              "name": "eq_zero",
+              "type": "∀ (x y : ℝ), ¬(x ∈ Set.Icc 0 1 ∧ y ∈ Set.Icc 0 1) → f x y = 0"
+            },
+            {
+              "binder": "explicit",
+              "name": "fst_uniform",
+              "type": "∀ᵐ (x : ℝ), x ∈ Set.Icc 0 1 → ∫ (y : ℝ), f x y = 1"
+            },
+            {
+              "binder": "explicit",
+              "name": "snd_uniform",
+              "type": "∀ᵐ (y : ℝ), y ∈ Set.Icc 0 1 → ∫ (x : ℝ), f x y = 1"
+            },
+            {
+              "binder": "explicit",
+              "name": "entropy_integrable",
+              "type": "MeasureTheory.IntegrableOn (fun (q : ℝ × ℝ) => f q.1 q.2 * Real.log (f q.1 q.2)) (Set.Icc 0 1 ×ˢ Set.Icc 0 1) MeasureTheory.volume"
+            },
+            {
+              "binder": "explicit",
+              "name": "sumDensity_le_one",
+              "type": "∀ᵐ (s : ℝ), AntimagicTrees.sumDensity f s ≤ 1"
+            }
+          ],
+          "name": "AntimagicTrees.Admissible.mk",
+          "type": "∀ {f : ℝ → ℝ → ℝ},\n  Measurable (Function.uncurry f) →\n    (∀ (x y : ℝ), 0 ≤ f x y) →\n      (∀ (x y : ℝ), ¬(x ∈ Set.Icc 0 1 ∧ y ∈ Set.Icc 0 1) → f x y = 0) →\n        (∀ᵐ (x : ℝ), x ∈ Set.Icc 0 1 → ∫ (y : ℝ), f x y = 1) →\n          (∀ᵐ (y : ℝ), y ∈ Set.Icc 0 1 → ∫ (x : ℝ), f x y = 1) →\n            MeasureTheory.IntegrableOn (fun (q : ℝ × ℝ) => f q.1 q.2 * Real.log (f q.1 q.2))\n                (Set.Icc 0 1 ×ˢ Set.Icc 0 1) MeasureTheory.volume →\n              (∀ᵐ (s : ℝ), AntimagicTrees.sumDensity f s ≤ 1) → AntimagicTrees.Admissible f"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "measurable",
+          "projection": "AntimagicTrees.Admissible.measurable",
+          "type": "Measurable (Function.uncurry f)"
+        },
+        {
+          "binder": "explicit",
+          "name": "nonneg",
+          "projection": "AntimagicTrees.Admissible.nonneg",
+          "type": "∀ (x y : ℝ), 0 ≤ f x y"
+        },
+        {
+          "binder": "explicit",
+          "name": "eq_zero",
+          "projection": "AntimagicTrees.Admissible.eq_zero",
+          "type": "∀ (x y : ℝ), ¬(x ∈ Set.Icc 0 1 ∧ y ∈ Set.Icc 0 1) → f x y = 0"
+        },
+        {
+          "binder": "explicit",
+          "name": "fst_uniform",
+          "projection": "AntimagicTrees.Admissible.fst_uniform",
+          "type": "∀ᵐ (x : ℝ), x ∈ Set.Icc 0 1 → ∫ (y : ℝ), f x y = 1"
+        },
+        {
+          "binder": "explicit",
+          "name": "snd_uniform",
+          "projection": "AntimagicTrees.Admissible.snd_uniform",
+          "type": "∀ᵐ (y : ℝ), y ∈ Set.Icc 0 1 → ∫ (x : ℝ), f x y = 1"
+        },
+        {
+          "binder": "explicit",
+          "name": "entropy_integrable",
+          "projection": "AntimagicTrees.Admissible.entropy_integrable",
+          "type": "MeasureTheory.IntegrableOn (fun (q : ℝ × ℝ) => f q.1 q.2 * Real.log (f q.1 q.2)) (Set.Icc 0 1 ×ˢ Set.Icc 0 1) MeasureTheory.volume"
+        },
+        {
+          "binder": "explicit",
+          "name": "sumDensity_le_one",
+          "projection": "AntimagicTrees.Admissible.sumDensity_le_one",
+          "type": "∀ᵐ (s : ℝ), AntimagicTrees.sumDensity f s ≤ 1"
+        }
+      ],
+      "kind": "structure",
+      "name": "AntimagicTrees.Admissible",
+      "type": "(ℝ → ℝ → ℝ) → Prop"
+    },
+    {
+      "kind": "def",
+      "name": "AntimagicTrees.D",
+      "type": "ℝ → ℝ",
+      "value": "fun (u : ℝ) => u + (1 - u) * Real.log (1 - u)"
+    },
+    {
+      "kind": "def",
+      "name": "AntimagicTrees.IsGood",
+      "type": "{m : ℕ} → (T : SimpleGraph (Fin (m + 1))) → (Fin (m + 1) → Finset ℕ) → Finset ℕ → ↑T.edgeSet ≃ Fin m → Prop",
+      "type_typed": "{m : ℕ} → (T : SimpleGraph (Fin (m + 1))) → (Fin (m + 1) → Finset ℕ) → Finset ℕ → (↑T.edgeSet : Type) ≃ Fin m → Prop",
+      "value": "fun {m : ℕ} (T : SimpleGraph (Fin (m + 1))) (F : Fin (m + 1) → Finset ℕ) (Z : Finset ℕ) (σ : ↑T.edgeSet ≃ Fin m) =>\n  (∀ (v w : Fin (m + 1)),\n      ∀ a ∈ F v, ∀ b ∈ F w, AntimagicTrees.vertexSum T σ v + a = AntimagicTrees.vertexSum T σ w + b → v = w ∧ a = b) ∧\n    ∀ (v : Fin (m + 1)), ∀ a ∈ F v, AntimagicTrees.vertexSum T σ v + a ∉ Z",
+      "value_typed": "fun {m : ℕ} (T : SimpleGraph (Fin (m + 1))) (F : Fin (m + 1) → Finset ℕ) (Z : Finset ℕ)\n    (σ : (↑T.edgeSet : Type) ≃ Fin m) =>\n  (∀ (v w : Fin (m + 1)),\n      ∀ a ∈ F v, ∀ b ∈ F w, AntimagicTrees.vertexSum T σ v + a = AntimagicTrees.vertexSum T σ w + b → v = w ∧ a = b) ∧\n    ∀ (v : Fin (m + 1)), ∀ a ∈ F v, AntimagicTrees.vertexSum T σ v + a ∉ Z"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "zero_mem",
+              "type": "∀ (v : Fin (m + 1)), 0 ∈ F v"
+            },
+            {
+              "binder": "explicit",
+              "name": "card_le",
+              "type": "∀ (v : Fin (m + 1)), (F v).card ≤ B"
+            },
+            {
+              "binder": "explicit",
+              "name": "offset_range",
+              "type": "∀ (v : Fin (m + 1)), ∀ a ∈ F v, a ≠ 0 → m + 1 ≤ a ∧ ↑a ≤ C * ↑m",
+              "type_typed": "∀ (v : Fin (m + 1)), ∀ a ∈ F v, a ≠ 0 → m + 1 ≤ a ∧ (↑a : ℝ) ≤ C * (↑m : ℝ)"
+            },
+            {
+              "binder": "explicit",
+              "name": "forbidden_range",
+              "type": "∀ z ∈ Z, m + 1 ≤ z ∧ ↑z ≤ C * ↑m",
+              "type_typed": "∀ z ∈ Z, m + 1 ≤ z ∧ (↑z : ℝ) ≤ C * (↑m : ℝ)"
+            },
+            {
+              "binder": "explicit",
+              "name": "sparse",
+              "type": "↑Z.card + ↑{v : Fin (m + 1) | F v ≠ {0}}.card ≤ ε * ↑m",
+              "type_typed": "(↑Z.card : ℝ) + (↑{v : Fin (m + 1) | F v ≠ {0}}.card : ℝ) ≤ ε * (↑m : ℝ)"
+            }
+          ],
+          "name": "AntimagicTrees.IsSparseData.mk",
+          "type": "∀ {m B : ℕ} {C ε : ℝ} {F : Fin (m + 1) → Finset ℕ} {Z : Finset ℕ},\n  (∀ (v : Fin (m + 1)), 0 ∈ F v) →\n    (∀ (v : Fin (m + 1)), (F v).card ≤ B) →\n      (∀ (v : Fin (m + 1)), ∀ a ∈ F v, a ≠ 0 → m + 1 ≤ a ∧ ↑a ≤ C * ↑m) →\n        (∀ z ∈ Z, m + 1 ≤ z ∧ ↑z ≤ C * ↑m) →\n          ↑Z.card + ↑{v : Fin (m + 1) | F v ≠ {0}}.card ≤ ε * ↑m → AntimagicTrees.IsSparseData B C ε F Z"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "zero_mem",
+          "projection": "AntimagicTrees.IsSparseData.zero_mem",
+          "type": "∀ (v : Fin (m + 1)), 0 ∈ F v"
+        },
+        {
+          "binder": "explicit",
+          "name": "card_le",
+          "projection": "AntimagicTrees.IsSparseData.card_le",
+          "type": "∀ (v : Fin (m + 1)), (F v).card ≤ B"
+        },
+        {
+          "binder": "explicit",
+          "name": "offset_range",
+          "projection": "AntimagicTrees.IsSparseData.offset_range",
+          "type": "∀ (v : Fin (m + 1)), ∀ a ∈ F v, a ≠ 0 → m + 1 ≤ a ∧ ↑a ≤ C * ↑m",
+          "type_typed": "∀ (v : Fin (m + 1)), ∀ a ∈ F v, a ≠ 0 → m + 1 ≤ a ∧ (↑a : ℝ) ≤ C * (↑m : ℝ)"
+        },
+        {
+          "binder": "explicit",
+          "name": "forbidden_range",
+          "projection": "AntimagicTrees.IsSparseData.forbidden_range",
+          "type": "∀ z ∈ Z, m + 1 ≤ z ∧ ↑z ≤ C * ↑m",
+          "type_typed": "∀ z ∈ Z, m + 1 ≤ z ∧ (↑z : ℝ) ≤ C * (↑m : ℝ)"
+        },
+        {
+          "binder": "explicit",
+          "name": "sparse",
+          "projection": "AntimagicTrees.IsSparseData.sparse",
+          "type": "↑Z.card + ↑{v : Fin (m + 1) | F v ≠ {0}}.card ≤ ε * ↑m",
+          "type_typed": "(↑Z.card : ℝ) + (↑{v : Fin (m + 1) | F v ≠ {0}}.card : ℝ) ≤ ε * (↑m : ℝ)"
+        }
+      ],
+      "kind": "structure",
+      "name": "AntimagicTrees.IsSparseData",
+      "type": "{m : ℕ} → ℕ → ℝ → ℝ → (Fin (m + 1) → Finset ℕ) → Finset ℕ → Prop"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "admissible",
+              "type": "AntimagicTrees.Admissible f"
+            },
+            {
+              "binder": "explicit",
+              "name": "minimal",
+              "type": "∀ (g : ℝ → ℝ → ℝ), AntimagicTrees.Admissible g → AntimagicTrees.Phi f ≤ AntimagicTrees.Phi g"
+            },
+            {
+              "binder": "explicit",
+              "name": "swap",
+              "type": "∀ᵐ (q : ℝ × ℝ), f q.2 q.1 = f q.1 q.2"
+            },
+            {
+              "binder": "explicit",
+              "name": "reflect",
+              "type": "∀ᵐ (q : ℝ × ℝ), f (1 - q.1) (1 - q.2) = f q.1 q.2"
+            }
+          ],
+          "name": "AntimagicTrees.IsSymmetricMinimizer.mk",
+          "type": "∀ {f : ℝ → ℝ → ℝ},\n  AntimagicTrees.Admissible f →\n    (∀ (g : ℝ → ℝ → ℝ), AntimagicTrees.Admissible g → AntimagicTrees.Phi f ≤ AntimagicTrees.Phi g) →\n      (∀ᵐ (q : ℝ × ℝ), f q.2 q.1 = f q.1 q.2) →\n        (∀ᵐ (q : ℝ × ℝ), f (1 - q.1) (1 - q.2) = f q.1 q.2) → AntimagicTrees.IsSymmetricMinimizer f"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "admissible",
+          "projection": "AntimagicTrees.IsSymmetricMinimizer.admissible",
+          "type": "AntimagicTrees.Admissible f"
+        },
+        {
+          "binder": "explicit",
+          "name": "minimal",
+          "projection": "AntimagicTrees.IsSymmetricMinimizer.minimal",
+          "type": "∀ (g : ℝ → ℝ → ℝ), AntimagicTrees.Admissible g → AntimagicTrees.Phi f ≤ AntimagicTrees.Phi g"
+        },
+        {
+          "binder": "explicit",
+          "name": "swap",
+          "projection": "AntimagicTrees.IsSymmetricMinimizer.swap",
+          "type": "∀ᵐ (q : ℝ × ℝ), f q.2 q.1 = f q.1 q.2"
+        },
+        {
+          "binder": "explicit",
+          "name": "reflect",
+          "projection": "AntimagicTrees.IsSymmetricMinimizer.reflect",
+          "type": "∀ᵐ (q : ℝ × ℝ), f (1 - q.1) (1 - q.2) = f q.1 q.2"
+        }
+      ],
+      "kind": "structure",
+      "name": "AntimagicTrees.IsSymmetricMinimizer",
+      "type": "(ℝ → ℝ → ℝ) → Prop"
+    },
+    {
+      "equations": [
+        {
+          "name": "AntimagicTrees.Phi.eq_1",
+          "statement": "∀ (f : ℝ → ℝ → ℝ), AntimagicTrees.Phi f = AntimagicTrees.entropy f + ∫ (s : ℝ) in 0..2, AntimagicTrees.D (AntimagicTrees.sumDensity f s)"
+        }
+      ],
+      "kind": "def",
+      "name": "AntimagicTrees.Phi",
+      "type": "(ℝ → ℝ → ℝ) → ℝ",
+      "value": "fun (f : ℝ → ℝ → ℝ) => AntimagicTrees.entropy f + ∫ (s : ℝ) in 0..2, AntimagicTrees.D (AntimagicTrees.sumDensity f s)"
+    },
+    {
+      "kind": "def",
+      "name": "AntimagicTrees.antimagicCount",
+      "type": "{m : ℕ} → SimpleGraph (Fin (m + 1)) → ℕ",
+      "value": "fun {m : ℕ} (T : SimpleGraph (Fin (m + 1))) =>\n  Nat.card { σ : ↑T.edgeSet ≃ Fin m // Function.Injective (AntimagicTrees.vertexSum T σ) }",
+      "value_typed": "fun {m : ℕ} (T : SimpleGraph (Fin (m + 1))) =>\n  Nat.card { σ : (↑T.edgeSet : Type) ≃ Fin m // Function.Injective (AntimagicTrees.vertexSum T σ) }"
+    },
+    {
+      "kind": "def",
+      "name": "AntimagicTrees.entropy",
+      "type": "(ℝ → ℝ → ℝ) → ℝ",
+      "value": "fun (f : ℝ → ℝ → ℝ) => ∫ (q : ℝ × ℝ) in Set.Icc 0 1 ×ˢ Set.Icc 0 1, f q.1 q.2 * Real.log (f q.1 q.2)"
+    },
+    {
+      "kind": "def",
+      "name": "AntimagicTrees.gamma",
+      "type": "ℝ",
+      "value": "sInf (AntimagicTrees.Phi '' {f : ℝ → ℝ → ℝ | AntimagicTrees.Admissible f})"
+    },
+    {
+      "kind": "def",
+      "name": "AntimagicTrees.goodCount",
+      "type": "{m : ℕ} → SimpleGraph (Fin (m + 1)) → (Fin (m + 1) → Finset ℕ) → Finset ℕ → ℕ",
+      "value": "fun {m : ℕ} (T : SimpleGraph (Fin (m + 1))) (F : Fin (m + 1) → Finset ℕ) (Z : Finset ℕ) =>\n  Nat.card { σ : ↑T.edgeSet ≃ Fin m // AntimagicTrees.IsGood T F Z σ }",
+      "value_typed": "fun {m : ℕ} (T : SimpleGraph (Fin (m + 1))) (F : Fin (m + 1) → Finset ℕ) (Z : Finset ℕ) =>\n  Nat.card { σ : (↑T.edgeSet : Type) ≃ Fin m // AntimagicTrees.IsGood T F Z σ }"
+    },
+    {
+      "equations": [
+        {
+          "name": "AntimagicTrees.kappa.eq_1",
+          "statement": "AntimagicTrees.kappa = ∫ (s : ℝ) in 0..3, AntimagicTrees.D (AntimagicTrees.uniformSum 3 s)"
+        }
+      ],
+      "kind": "def",
+      "name": "AntimagicTrees.kappa",
+      "type": "ℝ",
+      "value": "∫ (s : ℝ) in 0..3, AntimagicTrees.D (AntimagicTrees.uniformSum 3 s)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "equations": [
+        {
+          "cast_targets": [
+            "Nat.cast : ℕ → ℝ"
+          ],
+          "name": "AntimagicTrees.linearBound.eq_1",
+          "statement": "∀ {m : ℕ} (T : SimpleGraph (Fin (m + 1))), AntimagicTrees.linearBound T = -AntimagicTrees.gamma * (↑m : ℝ) + (↑(AntimagicTrees.numDegree T 1) : ℝ) / 20 + (AntimagicTrees.gamma - AntimagicTrees.kappa) * (↑(AntimagicTrees.numBranch T) : ℝ)"
+        }
+      ],
+      "kind": "def",
+      "name": "AntimagicTrees.linearBound",
+      "type": "{m : ℕ} → SimpleGraph (Fin (m + 1)) → ℝ",
+      "value": "fun {m : ℕ} (T : SimpleGraph (Fin (m + 1))) =>\n  -AntimagicTrees.gamma * ↑m + ↑(AntimagicTrees.numDegree T 1) / 20 +\n    (AntimagicTrees.gamma - AntimagicTrees.kappa) * ↑(AntimagicTrees.numBranch T)",
+      "value_typed": "fun {m : ℕ} (T : SimpleGraph (Fin (m + 1))) =>\n  -AntimagicTrees.gamma * (↑m : ℝ) + (↑(AntimagicTrees.numDegree T 1) : ℝ) / 20 +\n    (AntimagicTrees.gamma - AntimagicTrees.kappa) * (↑(AntimagicTrees.numBranch T) : ℝ)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "AntimagicTrees.load",
+      "type": "{m : ℕ} → (ℝ → ℝ → ℝ) → SimpleGraph (Fin (m + 1)) → ℝ → ℝ",
+      "value": "fun {m : ℕ} (f : ℝ → ℝ → ℝ) (T : SimpleGraph (Fin (m + 1))) (s : ℝ) =>\n  (↑(AntimagicTrees.numDegree T 2) * AntimagicTrees.sumDensity f s +\n      ∑ d ∈ Finset.Icc 3 m, ↑(AntimagicTrees.numDegree T d) * AntimagicTrees.uniformSum d s) /\n    ↑m",
+      "value_typed": "fun {m : ℕ} (f : ℝ → ℝ → ℝ) (T : SimpleGraph (Fin (m + 1))) (s : ℝ) =>\n  ((↑(AntimagicTrees.numDegree T 2) : ℝ) * AntimagicTrees.sumDensity f s +\n      ∑ d ∈ Finset.Icc 3 m, (↑(AntimagicTrees.numDegree T d) : ℝ) * AntimagicTrees.uniformSum d s) /\n    (↑m : ℝ)"
+    },
+    {
+      "kind": "def",
+      "name": "AntimagicTrees.numBranch",
+      "type": "{m : ℕ} → SimpleGraph (Fin (m + 1)) → ℕ",
+      "value": "fun {m : ℕ} (T : SimpleGraph (Fin (m + 1))) => {v : Fin (m + 1) | 3 ≤ T.degree v}.card"
+    },
+    {
+      "kind": "def",
+      "name": "AntimagicTrees.numDegree",
+      "type": "{m : ℕ} → SimpleGraph (Fin (m + 1)) → ℕ → ℕ",
+      "value": "fun {m : ℕ} (T : SimpleGraph (Fin (m + 1))) (d : ℕ) => {v : Fin (m + 1) | T.degree v = d}.card"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "AntimagicTrees.rate",
+      "type": "{m : ℕ} → (ℝ → ℝ → ℝ) → SimpleGraph (Fin (m + 1)) → ℝ",
+      "value": "fun {m : ℕ} (f : ℝ → ℝ → ℝ) (T : SimpleGraph (Fin (m + 1))) =>\n  (↑(AntimagicTrees.numDegree T 2) / ↑m * AntimagicTrees.entropy f +\n      ∫ (s : ℝ) in 0..1,\n        AntimagicTrees.D (min 1 (↑(AntimagicTrees.numDegree T 1) / ↑m + AntimagicTrees.load f T s)) -\n          AntimagicTrees.D (↑(AntimagicTrees.numDegree T 1) / ↑m)) +\n    ∫ (s : ℝ) in Set.Ioi 1, AntimagicTrees.D (AntimagicTrees.load f T s)",
+      "value_typed": "fun {m : ℕ} (f : ℝ → ℝ → ℝ) (T : SimpleGraph (Fin (m + 1))) =>\n  ((↑(AntimagicTrees.numDegree T 2) : ℝ) / (↑m : ℝ) * AntimagicTrees.entropy f +\n      ∫ (s : ℝ) in 0..1,\n        AntimagicTrees.D (min 1 ((↑(AntimagicTrees.numDegree T 1) : ℝ) / (↑m : ℝ) + AntimagicTrees.load f T s)) -\n          AntimagicTrees.D ((↑(AntimagicTrees.numDegree T 1) : ℝ) / (↑m : ℝ))) +\n    ∫ (s : ℝ) in Set.Ioi 1, AntimagicTrees.D (AntimagicTrees.load f T s)"
+    },
+    {
+      "kind": "def",
+      "name": "AntimagicTrees.spider",
+      "type": "(m : ℕ) → ℕ → SimpleGraph (Fin (m + 1))",
+      "value": "fun (m k : ℕ) =>\n  SimpleGraph.fromRel fun (a b : Fin (m + 1)) => ↑a = 0 ∧ 1 ≤ ↑b ∧ ↑b ≤ m - k ∨ 1 ≤ ↑a ∧ ↑a ≤ k ∧ ↑b = m - k + ↑a",
+      "value_typed": "fun (m k : ℕ) =>\n  SimpleGraph.fromRel fun (a b : Fin (m + 1)) =>\n    (↑a : ℕ) = 0 ∧ 1 ≤ (↑b : ℕ) ∧ (↑b : ℕ) ≤ m - k ∨ 1 ≤ (↑a : ℕ) ∧ (↑a : ℕ) ≤ k ∧ (↑b : ℕ) = m - k + (↑a : ℕ)"
+    },
+    {
+      "kind": "def",
+      "name": "AntimagicTrees.sumDensity",
+      "type": "(ℝ → ℝ → ℝ) → ℝ → ℝ",
+      "value": "fun (f : ℝ → ℝ → ℝ) (s : ℝ) => ∫ (x : ℝ), f x (s - x)"
+    },
+    {
+      "equations": [
+        {
+          "name": "AntimagicTrees.uniformSum.eq_1",
+          "statement": "∀ (x : ℝ), AntimagicTrees.uniformSum 0 x = 0"
+        },
+        {
+          "name": "AntimagicTrees.uniformSum.eq_2",
+          "statement": "∀ (x : ℝ), AntimagicTrees.uniformSum 1 x = (Set.Icc 0 1).indicator (fun (x : ℝ) => 1) x"
+        },
+        {
+          "name": "AntimagicTrees.uniformSum.eq_3",
+          "statement": "∀ (x : ℝ) (d : ℕ), AntimagicTrees.uniformSum d.succ.succ x = ∫ (x_1 : ℝ) in 0..1, AntimagicTrees.uniformSum (d + 1) (x - x_1)"
+        }
+      ],
+      "kind": "def",
+      "name": "AntimagicTrees.uniformSum",
+      "type": "ℕ → ℝ → ℝ",
+      "value": "fun (x : ℕ) (x_1 : ℝ) => Nat.brecOn (motive := fun (x : ℕ) => ℝ → ℝ) x AntimagicTrees.uniformSum._f x_1"
+    },
+    {
+      "kind": "def",
+      "name": "AntimagicTrees.vertexSum",
+      "type": "{m : ℕ} → (T : SimpleGraph (Fin (m + 1))) → ↑T.edgeSet ≃ Fin m → Fin (m + 1) → ℕ",
+      "type_typed": "{m : ℕ} → (T : SimpleGraph (Fin (m + 1))) → (↑T.edgeSet : Type) ≃ Fin m → Fin (m + 1) → ℕ",
+      "value": "fun {m : ℕ} (T : SimpleGraph (Fin (m + 1))) (σ : ↑T.edgeSet ≃ Fin m) (v : Fin (m + 1)) =>\n  ∑ e : ↑T.edgeSet, if v ∈ ↑e then ↑(σ e) + 1 else 0",
+      "value_typed": "fun {m : ℕ} (T : SimpleGraph (Fin (m + 1))) (σ : (↑T.edgeSet : Type) ≃ Fin m) (v : Fin (m + 1)) =>\n  ∑ e : (↑T.edgeSet : Type),\n    if v ∈ (↑e : Sym2 (Fin (m + 1))) then (↑((σ : (↑T.edgeSet : Type) → Fin m) e) : ℕ) + 1 else 0"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "AntimagicTrees.Admissible.mk",
+      "details": [
+        "MeasureTheory.integral",
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "AntimagicTrees.Admissible.rec",
+      "details": [
+        "MeasureTheory.integral",
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "AntimagicTrees.D",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "AntimagicTrees.Phi",
+      "details": [
+        "intervalIntegral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "AntimagicTrees.antimagicCount",
+      "details": [
+        "Nat.card"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "AntimagicTrees.antimagic_tree_rate",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "AntimagicTrees.antimagic_tree_rate",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "AntimagicTrees.constants_bounds",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "AntimagicTrees.entropy",
+      "details": [
+        "MeasureTheory.integral",
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "AntimagicTrees.gamma",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "AntimagicTrees.goodCount",
+      "details": [
+        "Nat.card"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "AntimagicTrees.kappa",
+      "details": [
+        "intervalIntegral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "AntimagicTrees.linearBound",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "AntimagicTrees.load",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "AntimagicTrees.no_degree_bound",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "AntimagicTrees.no_degree_bound",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "AntimagicTrees.path_rate",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "AntimagicTrees.path_rate",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "AntimagicTrees.paths_minimize",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "AntimagicTrees.paths_minimize",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "AntimagicTrees.rate",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "AntimagicTrees.rate",
+      "details": [
+        "MeasureTheory.integral",
+        "intervalIntegral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "AntimagicTrees.rate_iff_leaves",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "AntimagicTrees.rate_iff_leaves",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "AntimagicTrees.spider",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "AntimagicTrees.spider_count",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "AntimagicTrees.spider_count",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "AntimagicTrees.spider_spec",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "AntimagicTrees.sumDensity",
+      "details": [
+        "MeasureTheory.integral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "AntimagicTrees.tree_count_bounds",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "AntimagicTrees.tree_count_bounds",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "AntimagicTrees.uniform_lower_bound",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "AntimagicTrees.uniform_lower_bound",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "AntimagicTrees.antimagic_tree_rate",
+      "statement": "(0.4018 < AntimagicTrees.gamma ∧ AntimagicTrees.gamma ≤ 1 / 2 ∧ AntimagicTrees.kappa < 0.395) ∧ (∃ (f : ℝ → ℝ → ℝ), AntimagicTrees.IsSymmetricMinimizer f ∧ AntimagicTrees.Phi f = AntimagicTrees.gamma) ∧ (∀ (f : ℝ → ℝ → ℝ), AntimagicTrees.IsSymmetricMinimizer f → ∀ (B : ℕ), 1 ≤ B → ∀ (C : ℝ), 1 < C → ∀ (ε : ℕ → ℝ), Filter.Tendsto ε Filter.atTop (nhds 0) → ∀ (δ : ℝ), 0 < δ → ∃ (M : ℕ), ∀ (m : ℕ), M ≤ m → ∀ (T : SimpleGraph (Fin (m + 1))), T.IsTree → ∀ (F : Fin (m + 1) → Finset ℕ) (Z : Finset ℕ), AntimagicTrees.IsSparseData B C (ε m) F Z → 0 < AntimagicTrees.goodCount T F Z ∧ -(↑m * AntimagicTrees.rate f T) - δ * ↑m ≤ Real.log (↑(AntimagicTrees.goodCount T F Z) / ↑m.factorial) ∧ AntimagicTrees.linearBound T - δ * ↑m ≤ Real.log (↑(AntimagicTrees.goodCount T F Z) / ↑m.factorial)) ∧ (∃ (C₀ : ℝ), ∀ (δ : ℝ), 0 < δ → ∃ (M : ℕ), ∀ (m : ℕ), M ≤ m → ∀ (T : SimpleGraph (Fin (m + 1))), T.IsTree → 0 < AntimagicTrees.antimagicCount T ∧ AntimagicTrees.linearBound T - δ * ↑m ≤ Real.log (↑(AntimagicTrees.antimagicCount T) / ↑m.factorial) ∧ Real.log (↑(AntimagicTrees.antimagicCount T) / ↑m.factorial) ≤ -AntimagicTrees.gamma * ↑m + C₀ * (↑(AntimagicTrees.numDegree T 1) * Real.log (Real.exp 1 * ↑m / ↑(AntimagicTrees.numDegree T 1))) + δ * ↑m) ∧ (∀ (δ : ℝ), 0 < δ → ∃ (M : ℕ), ∀ (m : ℕ), M ≤ m → 0 < AntimagicTrees.antimagicCount (SimpleGraph.pathGraph (m + 1)) ∧ |Real.log (↑(AntimagicTrees.antimagicCount (SimpleGraph.pathGraph (m + 1))) / ↑m.factorial) + AntimagicTrees.gamma * ↑m| ≤ δ * ↑m) ∧ (∀ (δ : ℝ), 0 < δ → ∃ (M : ℕ), ∀ (m : ℕ), M ≤ m → ∀ (T : SimpleGraph (Fin (m + 1))), T.IsTree → 0 < AntimagicTrees.antimagicCount T ∧ -AntimagicTrees.gamma * ↑m - δ * ↑m ≤ Real.log (↑(AntimagicTrees.antimagicCount T) / ↑m.factorial)) ∧ (∀ (μ : ℕ → ℕ) (T : (i : ℕ) → SimpleGraph (Fin (μ i + 1))), (∀ (i : ℕ), (T i).IsTree) → ((∀ (δ : ℝ), 0 < δ → ∃ (M : ℕ), ∀ (i : ℕ), M ≤ μ i → 0 < AntimagicTrees.antimagicCount (T i) ∧ |Real.log (↑(AntimagicTrees.antimagicCount (T i)) / ↑(μ i).factorial) + AntimagicTrees.gamma * ↑(μ i)| ≤ δ * ↑(μ i)) ↔ ∀ (δ : ℝ), 0 < δ → ∃ (M : ℕ), ∀ (i : ℕ), M ≤ μ i → ↑(AntimagicTrees.numDegree (T i) 1) ≤ δ * ↑(μ i))) ∧ (∃ (m₀ : ℕ) (C₁ : ℝ), 0 < m₀ ∧ ∀ (m k : ℕ), m₀ ≤ m → 1 ≤ k → ↑k ≤ ↑m / 10 → 0 < AntimagicTrees.antimagicCount (AntimagicTrees.spider m k) ∧ |Real.log (↑(AntimagicTrees.antimagicCount (AntimagicTrees.spider m k)) / ↑m.factorial) + ↑k * Real.log 2| ≤ C₁ * ↑k ^ 2 / ↑m) ∧ (AntimagicTrees.gamma ≤ 1 / 2 ∧ 1 / 2 < Real.log 2) ∧ ¬∀ (δ : ℝ), 0 < δ → ∃ (M : ℕ), ∀ (m : ℕ), M ≤ m → ∀ (T : SimpleGraph (Fin (m + 1))), T.IsTree → 0 < AntimagicTrees.antimagicCount T ∧ -AntimagicTrees.gamma * ↑(AntimagicTrees.numDegree T 2) - AntimagicTrees.kappa * ↑(AntimagicTrees.numBranch T) - δ * ↑m ≤ Real.log (↑(AntimagicTrees.antimagicCount T) / ↑m.factorial)",
+      "statement_sha256": "11c7dfb05556bf63f00a04a80cb2771db6cefbef6d66a899a9c9bb7d7a5d03f9",
+      "statement_typed": "(0.4018 < AntimagicTrees.gamma ∧ AntimagicTrees.gamma ≤ 1 / 2 ∧ AntimagicTrees.kappa < 0.395) ∧ (∃ (f : ℝ → ℝ → ℝ), AntimagicTrees.IsSymmetricMinimizer f ∧ AntimagicTrees.Phi f = AntimagicTrees.gamma) ∧ (∀ (f : ℝ → ℝ → ℝ), AntimagicTrees.IsSymmetricMinimizer f → ∀ (B : ℕ), 1 ≤ B → ∀ (C : ℝ), 1 < C → ∀ (ε : ℕ → ℝ), Filter.Tendsto ε Filter.atTop (nhds 0) → ∀ (δ : ℝ), 0 < δ → ∃ (M : ℕ), ∀ (m : ℕ), M ≤ m → ∀ (T : SimpleGraph (Fin (m + 1))), T.IsTree → ∀ (F : Fin (m + 1) → Finset ℕ) (Z : Finset ℕ), AntimagicTrees.IsSparseData B C (ε m) F Z → 0 < AntimagicTrees.goodCount T F Z ∧ -((↑m : ℝ) * AntimagicTrees.rate f T) - δ * (↑m : ℝ) ≤ Real.log ((↑(AntimagicTrees.goodCount T F Z) : ℝ) / (↑m.factorial : ℝ)) ∧ AntimagicTrees.linearBound T - δ * (↑m : ℝ) ≤ Real.log ((↑(AntimagicTrees.goodCount T F Z) : ℝ) / (↑m.factorial : ℝ))) ∧ (∃ (C₀ : ℝ), ∀ (δ : ℝ), 0 < δ → ∃ (M : ℕ), ∀ (m : ℕ), M ≤ m → ∀ (T : SimpleGraph (Fin (m + 1))), T.IsTree → 0 < AntimagicTrees.antimagicCount T ∧ AntimagicTrees.linearBound T - δ * (↑m : ℝ) ≤ Real.log ((↑(AntimagicTrees.antimagicCount T) : ℝ) / (↑m.factorial : ℝ)) ∧ Real.log ((↑(AntimagicTrees.antimagicCount T) : ℝ) / (↑m.factorial : ℝ)) ≤ -AntimagicTrees.gamma * (↑m : ℝ) + C₀ * ((↑(AntimagicTrees.numDegree T 1) : ℝ) * Real.log (Real.exp 1 * (↑m : ℝ) / (↑(AntimagicTrees.numDegree T 1) : ℝ))) + δ * (↑m : ℝ)) ∧ (∀ (δ : ℝ), 0 < δ → ∃ (M : ℕ), ∀ (m : ℕ), M ≤ m → 0 < AntimagicTrees.antimagicCount (SimpleGraph.pathGraph (m + 1)) ∧ |Real.log ((↑(AntimagicTrees.antimagicCount (SimpleGraph.pathGraph (m + 1))) : ℝ) / (↑m.factorial : ℝ)) + AntimagicTrees.gamma * (↑m : ℝ)| ≤ δ * (↑m : ℝ)) ∧ (∀ (δ : ℝ), 0 < δ → ∃ (M : ℕ), ∀ (m : ℕ), M ≤ m → ∀ (T : SimpleGraph (Fin (m + 1))), T.IsTree → 0 < AntimagicTrees.antimagicCount T ∧ -AntimagicTrees.gamma * (↑m : ℝ) - δ * (↑m : ℝ) ≤ Real.log ((↑(AntimagicTrees.antimagicCount T) : ℝ) / (↑m.factorial : ℝ))) ∧ (∀ (μ : ℕ → ℕ) (T : (i : ℕ) → SimpleGraph (Fin (μ i + 1))), (∀ (i : ℕ), (T i).IsTree) → ((∀ (δ : ℝ), 0 < δ → ∃ (M : ℕ), ∀ (i : ℕ), M ≤ μ i → 0 < AntimagicTrees.antimagicCount (T i) ∧ |Real.log ((↑(AntimagicTrees.antimagicCount (T i)) : ℝ) / (↑(μ i).factorial : ℝ)) + AntimagicTrees.gamma * (↑(μ i) : ℝ)| ≤ δ * (↑(μ i) : ℝ)) ↔ ∀ (δ : ℝ), 0 < δ → ∃ (M : ℕ), ∀ (i : ℕ), M ≤ μ i → (↑(AntimagicTrees.numDegree (T i) 1) : ℝ) ≤ δ * (↑(μ i) : ℝ))) ∧ (∃ (m₀ : ℕ) (C₁ : ℝ), 0 < m₀ ∧ ∀ (m k : ℕ), m₀ ≤ m → 1 ≤ k → (↑k : ℝ) ≤ (↑m : ℝ) / 10 → 0 < AntimagicTrees.antimagicCount (AntimagicTrees.spider m k) ∧ |Real.log ((↑(AntimagicTrees.antimagicCount (AntimagicTrees.spider m k)) : ℝ) / (↑m.factorial : ℝ)) + (↑k : ℝ) * Real.log 2| ≤ C₁ * (↑k : ℝ) ^ 2 / (↑m : ℝ)) ∧ (AntimagicTrees.gamma ≤ 1 / 2 ∧ 1 / 2 < Real.log 2) ∧ ¬∀ (δ : ℝ), 0 < δ → ∃ (M : ℕ), ∀ (m : ℕ), M ≤ m → ∀ (T : SimpleGraph (Fin (m + 1))), T.IsTree → 0 < AntimagicTrees.antimagicCount T ∧ -AntimagicTrees.gamma * (↑(AntimagicTrees.numDegree T 2) : ℝ) - AntimagicTrees.kappa * (↑(AntimagicTrees.numBranch T) : ℝ) - δ * (↑m : ℝ) ≤ Real.log ((↑(AntimagicTrees.antimagicCount T) : ℝ) / (↑m.factorial : ℝ))"
+    },
+    {
+      "name": "AntimagicTrees.constants_bounds",
+      "statement": "0.4018 < AntimagicTrees.gamma ∧ AntimagicTrees.gamma ≤ 1 / 2 ∧ AntimagicTrees.kappa < 0.395",
+      "statement_sha256": "275ded09db537737f231136e7df08ee9e57a2581e724eb70ac7ffbb11c58cc94"
+    },
+    {
+      "name": "AntimagicTrees.minimizer_exists_unique",
+      "statement": "∃ (f : ℝ → ℝ → ℝ), AntimagicTrees.IsSymmetricMinimizer f ∧ AntimagicTrees.Phi f = AntimagicTrees.gamma ∧ ∀ (g : ℝ → ℝ → ℝ), AntimagicTrees.Admissible g → AntimagicTrees.Phi g = AntimagicTrees.gamma → ∀ᵐ (q : ℝ × ℝ), g q.1 q.2 = f q.1 q.2",
+      "statement_sha256": "29d3bd84e34ee320473a6f85909158bbd71622b6a07f889c84204b92c770bfeb"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "AntimagicTrees.no_degree_bound",
+      "statement": "AntimagicTrees.gamma ≤ 1 / 2 ∧ 1 / 2 < Real.log 2 ∧ ∃ (δ : ℝ), 0 < δ ∧ ∃ (M : ℕ), ∀ (m : ℕ), M ≤ m → ∃ (T : SimpleGraph (Fin (m + 1))), T.IsTree ∧ 0 < AntimagicTrees.antimagicCount T ∧ Real.log (↑(AntimagicTrees.antimagicCount T) / ↑m.factorial) < -AntimagicTrees.gamma * ↑(AntimagicTrees.numDegree T 2) - AntimagicTrees.kappa * ↑(AntimagicTrees.numBranch T) - δ * ↑m",
+      "statement_sha256": "555aeff5083f6f7bf8b88eca6d244320b1d6f39b618a6c1be691a530eaecfab4",
+      "statement_typed": "AntimagicTrees.gamma ≤ 1 / 2 ∧ 1 / 2 < Real.log 2 ∧ ∃ (δ : ℝ), 0 < δ ∧ ∃ (M : ℕ), ∀ (m : ℕ), M ≤ m → ∃ (T : SimpleGraph (Fin (m + 1))), T.IsTree ∧ 0 < AntimagicTrees.antimagicCount T ∧ Real.log ((↑(AntimagicTrees.antimagicCount T) : ℝ) / (↑m.factorial : ℝ)) < -AntimagicTrees.gamma * (↑(AntimagicTrees.numDegree T 2) : ℝ) - AntimagicTrees.kappa * (↑(AntimagicTrees.numBranch T) : ℝ) - δ * (↑m : ℝ)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "AntimagicTrees.path_rate",
+      "statement": "∀ (δ : ℝ), 0 < δ → ∃ (M : ℕ), ∀ (m : ℕ), M ≤ m → 0 < AntimagicTrees.antimagicCount (SimpleGraph.pathGraph (m + 1)) ∧ |Real.log (↑(AntimagicTrees.antimagicCount (SimpleGraph.pathGraph (m + 1))) / ↑m.factorial) + AntimagicTrees.gamma * ↑m| ≤ δ * ↑m",
+      "statement_sha256": "148175179077b8712a87fa2f83b2e987b8aa2867e85d7fa816b07f466aeda715",
+      "statement_typed": "∀ (δ : ℝ), 0 < δ → ∃ (M : ℕ), ∀ (m : ℕ), M ≤ m → 0 < AntimagicTrees.antimagicCount (SimpleGraph.pathGraph (m + 1)) ∧ |Real.log ((↑(AntimagicTrees.antimagicCount (SimpleGraph.pathGraph (m + 1))) : ℝ) / (↑m.factorial : ℝ)) + AntimagicTrees.gamma * (↑m : ℝ)| ≤ δ * (↑m : ℝ)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "AntimagicTrees.paths_minimize",
+      "statement": "∀ (δ : ℝ), 0 < δ → ∃ (M : ℕ), ∀ (m : ℕ), M ≤ m → ∀ (T : SimpleGraph (Fin (m + 1))), T.IsTree → 0 < AntimagicTrees.antimagicCount T ∧ -AntimagicTrees.gamma * ↑m - δ * ↑m ≤ Real.log (↑(AntimagicTrees.antimagicCount T) / ↑m.factorial) ∧ Real.log (↑(AntimagicTrees.antimagicCount (SimpleGraph.pathGraph (m + 1))) / ↑m.factorial) - δ * ↑m ≤ Real.log (↑(AntimagicTrees.antimagicCount T) / ↑m.factorial)",
+      "statement_sha256": "93f97a1e0e3cf08b9084dcd02322aeac9aa07b87fe8234a814a03965d571af40",
+      "statement_typed": "∀ (δ : ℝ), 0 < δ → ∃ (M : ℕ), ∀ (m : ℕ), M ≤ m → ∀ (T : SimpleGraph (Fin (m + 1))), T.IsTree → 0 < AntimagicTrees.antimagicCount T ∧ -AntimagicTrees.gamma * (↑m : ℝ) - δ * (↑m : ℝ) ≤ Real.log ((↑(AntimagicTrees.antimagicCount T) : ℝ) / (↑m.factorial : ℝ)) ∧ Real.log ((↑(AntimagicTrees.antimagicCount (SimpleGraph.pathGraph (m + 1))) : ℝ) / (↑m.factorial : ℝ)) - δ * (↑m : ℝ) ≤ Real.log ((↑(AntimagicTrees.antimagicCount T) : ℝ) / (↑m.factorial : ℝ))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "AntimagicTrees.rate_iff_leaves",
+      "statement": "∀ (μ : ℕ → ℕ) (T : (i : ℕ) → SimpleGraph (Fin (μ i + 1))), (∀ (i : ℕ), (T i).IsTree) → ((∀ (δ : ℝ), 0 < δ → ∃ (M : ℕ), ∀ (i : ℕ), M ≤ μ i → 0 < AntimagicTrees.antimagicCount (T i) ∧ |Real.log (↑(AntimagicTrees.antimagicCount (T i)) / ↑(μ i).factorial) + AntimagicTrees.gamma * ↑(μ i)| ≤ δ * ↑(μ i)) ↔ ∀ (δ : ℝ), 0 < δ → ∃ (M : ℕ), ∀ (i : ℕ), M ≤ μ i → ↑(AntimagicTrees.numDegree (T i) 1) ≤ δ * ↑(μ i))",
+      "statement_sha256": "7fffb96c0e9bc7746ced0db762152cfeedd0cf1dee310cc01b8ada5d82c53d6b",
+      "statement_typed": "∀ (μ : ℕ → ℕ) (T : (i : ℕ) → SimpleGraph (Fin (μ i + 1))), (∀ (i : ℕ), (T i).IsTree) → ((∀ (δ : ℝ), 0 < δ → ∃ (M : ℕ), ∀ (i : ℕ), M ≤ μ i → 0 < AntimagicTrees.antimagicCount (T i) ∧ |Real.log ((↑(AntimagicTrees.antimagicCount (T i)) : ℝ) / (↑(μ i).factorial : ℝ)) + AntimagicTrees.gamma * (↑(μ i) : ℝ)| ≤ δ * (↑(μ i) : ℝ)) ↔ ∀ (δ : ℝ), 0 < δ → ∃ (M : ℕ), ∀ (i : ℕ), M ≤ μ i → (↑(AntimagicTrees.numDegree (T i) 1) : ℝ) ≤ δ * (↑(μ i) : ℝ))"
+    },
+    {
+      "name": "AntimagicTrees.sparsity_needed",
+      "statement": "∀ (m : ℕ), AntimagicTrees.goodCount (SimpleGraph.pathGraph (m + 1)) (fun (x : Fin (m + 1)) => {0, m + 1}) {m + 1} = 0",
+      "statement_sha256": "1ddee19c866e3fc802e34a415268eba945e1b9bcf0f1f828748551790e9f5103"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "AntimagicTrees.spider_count",
+      "statement": "∀ (m k : ℕ), 100 ≤ m → 1 ≤ k → ↑k ≤ ↑m / 10 → 0 < AntimagicTrees.antimagicCount (AntimagicTrees.spider m k) ∧ |Real.log (↑(AntimagicTrees.antimagicCount (AntimagicTrees.spider m k)) / ↑m.factorial) + ↑k * Real.log 2| ≤ 40 * ↑k ^ 2 / ↑m",
+      "statement_sha256": "9a280ddd17483e401bd432ed9f93af4e14cbd228daa5b95eedfbf39f44862733",
+      "statement_typed": "∀ (m k : ℕ), 100 ≤ m → 1 ≤ k → (↑k : ℝ) ≤ (↑m : ℝ) / 10 → 0 < AntimagicTrees.antimagicCount (AntimagicTrees.spider m k) ∧ |Real.log ((↑(AntimagicTrees.antimagicCount (AntimagicTrees.spider m k)) : ℝ) / (↑m.factorial : ℝ)) + (↑k : ℝ) * Real.log 2| ≤ 40 * (↑k : ℝ) ^ 2 / (↑m : ℝ)"
+    },
+    {
+      "name": "AntimagicTrees.spider_spec",
+      "statement": "∀ (m k : ℕ), 2 * k ≤ m → (AntimagicTrees.spider m k).IsTree ∧ (AntimagicTrees.spider m k).degree 0 = m - k ∧ {v : Fin (m + 1) | (AntimagicTrees.spider m k).Adj 0 v ∧ (AntimagicTrees.spider m k).degree v = 1}.card = m - 2 * k ∧ {v : Fin (m + 1) | (AntimagicTrees.spider m k).Adj 0 v ∧ (AntimagicTrees.spider m k).degree v = 2 ∧ ∃ (u : Fin (m + 1)), u ≠ 0 ∧ (AntimagicTrees.spider m k).Adj v u ∧ (AntimagicTrees.spider m k).degree u = 1}.card = k ∧ ∀ (u : Fin (m + 1)), u = 0 ∨ (AntimagicTrees.spider m k).Adj 0 u ∨ ∃ (v : Fin (m + 1)), (AntimagicTrees.spider m k).Adj 0 v ∧ (AntimagicTrees.spider m k).Adj v u",
+      "statement_sha256": "11905991d792b8be0f98166f18545de41eb4578bf877dae8f7cc46ba552682d3"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "AntimagicTrees.tree_count_bounds",
+      "statement": "∃ (C₀ : ℝ), ∀ (δ : ℝ), 0 < δ → ∃ (M : ℕ), ∀ (m : ℕ), M ≤ m → ∀ (T : SimpleGraph (Fin (m + 1))), T.IsTree → 0 < AntimagicTrees.antimagicCount T ∧ AntimagicTrees.linearBound T - δ * ↑m ≤ Real.log (↑(AntimagicTrees.antimagicCount T) / ↑m.factorial) ∧ Real.log (↑(AntimagicTrees.antimagicCount T) / ↑m.factorial) ≤ -AntimagicTrees.gamma * ↑m + C₀ * (↑(AntimagicTrees.numDegree T 1) * Real.log (Real.exp 1 * ↑m / ↑(AntimagicTrees.numDegree T 1))) + δ * ↑m",
+      "statement_sha256": "7e8be4524e23dd35ee8633c83df82011b720496082d432a21e5b0133cd5eb91c",
+      "statement_typed": "∃ (C₀ : ℝ), ∀ (δ : ℝ), 0 < δ → ∃ (M : ℕ), ∀ (m : ℕ), M ≤ m → ∀ (T : SimpleGraph (Fin (m + 1))), T.IsTree → 0 < AntimagicTrees.antimagicCount T ∧ AntimagicTrees.linearBound T - δ * (↑m : ℝ) ≤ Real.log ((↑(AntimagicTrees.antimagicCount T) : ℝ) / (↑m.factorial : ℝ)) ∧ Real.log ((↑(AntimagicTrees.antimagicCount T) : ℝ) / (↑m.factorial : ℝ)) ≤ -AntimagicTrees.gamma * (↑m : ℝ) + C₀ * ((↑(AntimagicTrees.numDegree T 1) : ℝ) * Real.log (Real.exp 1 * (↑m : ℝ) / (↑(AntimagicTrees.numDegree T 1) : ℝ))) + δ * (↑m : ℝ)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "AntimagicTrees.uniformSum_law",
+      "statement": "∀ (d : ℕ), 1 ≤ d → (∀ (s : ℝ), 0 ≤ AntimagicTrees.uniformSum d s) ∧ (∀ s ∉ Set.Icc 0 ↑d, AntimagicTrees.uniformSum d s = 0) ∧ MeasureTheory.Measure.map (fun (x : Fin d → ℝ) => ∑ i : Fin d, x i) (MeasureTheory.Measure.pi fun (x : Fin d) => MeasureTheory.volume.restrict (Set.Icc 0 1)) = MeasureTheory.volume.withDensity fun (s : ℝ) => ENNReal.ofReal (AntimagicTrees.uniformSum d s)",
+      "statement_sha256": "3e174380610b1c7ff537ced650454191a3e46cda3c2c237e19f5ff4e9587bf9d",
+      "statement_typed": "∀ (d : ℕ), 1 ≤ d → (∀ (s : ℝ), 0 ≤ AntimagicTrees.uniformSum d s) ∧ (∀ s ∉ Set.Icc 0 (↑d : ℝ), AntimagicTrees.uniformSum d s = 0) ∧ MeasureTheory.Measure.map (fun (x : Fin d → ℝ) => ∑ i : Fin d, x i) (MeasureTheory.Measure.pi fun (x : Fin d) => MeasureTheory.volume.restrict (Set.Icc 0 1)) = MeasureTheory.volume.withDensity fun (s : ℝ) => ENNReal.ofReal (AntimagicTrees.uniformSum d s)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "AntimagicTrees.uniform_lower_bound",
+      "statement": "∀ (f : ℝ → ℝ → ℝ), AntimagicTrees.IsSymmetricMinimizer f → ∀ (B : ℕ), 1 ≤ B → ∀ (C : ℝ), 1 < C → ∀ (ε : ℕ → ℝ), Filter.Tendsto ε Filter.atTop (nhds 0) → ∀ (δ : ℝ), 0 < δ → ∃ (M : ℕ), ∀ (m : ℕ), M ≤ m → ∀ (T : SimpleGraph (Fin (m + 1))), T.IsTree → ∀ (F : Fin (m + 1) → Finset ℕ) (Z : Finset ℕ), AntimagicTrees.IsSparseData B C (ε m) F Z → 0 < AntimagicTrees.goodCount T F Z ∧ -(↑m * AntimagicTrees.rate f T) - δ * ↑m ≤ Real.log (↑(AntimagicTrees.goodCount T F Z) / ↑m.factorial) ∧ AntimagicTrees.linearBound T - δ * ↑m ≤ Real.log (↑(AntimagicTrees.goodCount T F Z) / ↑m.factorial)",
+      "statement_sha256": "95befe97e4913532be4e2344d6899802c0fdbf727bc743b609a9663088225958",
+      "statement_typed": "∀ (f : ℝ → ℝ → ℝ), AntimagicTrees.IsSymmetricMinimizer f → ∀ (B : ℕ), 1 ≤ B → ∀ (C : ℝ), 1 < C → ∀ (ε : ℕ → ℝ), Filter.Tendsto ε Filter.atTop (nhds 0) → ∀ (δ : ℝ), 0 < δ → ∃ (M : ℕ), ∀ (m : ℕ), M ≤ m → ∀ (T : SimpleGraph (Fin (m + 1))), T.IsTree → ∀ (F : Fin (m + 1) → Finset ℕ) (Z : Finset ℕ), AntimagicTrees.IsSparseData B C (ε m) F Z → 0 < AntimagicTrees.goodCount T F Z ∧ -((↑m : ℝ) * AntimagicTrees.rate f T) - δ * (↑m : ℝ) ≤ Real.log ((↑(AntimagicTrees.goodCount T F Z) : ℝ) / (↑m.factorial : ℝ)) ∧ AntimagicTrees.linearBound T - δ * (↑m : ℝ) ≤ Real.log ((↑(AntimagicTrees.goodCount T F Z) : ℝ) / (↑m.factorial : ℝ))"
+    }
+  ]
+}
